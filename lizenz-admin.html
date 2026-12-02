@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lizenz-Admin</title>
+<style>
+body{font-family:system-ui;background:#f1f5f9;margin:0;color:#0f172a}
+.wrap{max-width:960px;margin:24px auto;padding:0 16px 48px}
+h1{font-size:1.3rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:12px 0}
+label{font-size:.78rem;font-weight:600;display:block;margin:8px 0 4px}
+input,select{padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;width:100%;box-sizing:border-box}
+button{padding:8px 12px;border:none;border-radius:8px;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
+.btn{background:#0d6efd;color:#fff}.btn2{background:#fff;border:1px solid #e2e8f0}.btn3{background:#dc2626;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:120px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:10px}
+th,td{padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:left}
+.hint{font-size:.75rem;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Lizenz-Admin (M1)</h1>
+<div class="card">
+  <div class="row">
+    <div><label>API-Basis</label><input id="api" value="http://127.0.0.1:8787"/></div>
+    <div><label>Admin-Secret</label><input id="secret" type="password" value="ADMIN-SECRET-CHANGE"/></div>
+    <div><label>Suche</label><input id="q" placeholder="UID, Name, Domain…"/></div>
+  </div>
+  <button class="btn" onclick="search()">Suchen</button>
+  <button class="btn2" onclick="expiring()">Läuft in 14 Tagen ab</button>
+  <button class="btn2" onclick="listAll()">Alles laden</button>
+  <p class="hint">Server muss laufen: python3 license-server.py</p>
+</div>
+<div class="card">
+  <h3 style="margin:0 0 8px;font-size:1rem">Aktion</h3>
+  <div class="row">
+    <div><label>UID</label><input id="uid" placeholder="LIC-…"/></div>
+    <div><label>Neues Ablaufdatum</label><input id="exp" type="date"/></div>
+    <div><label>Device-ID (Freigabe)</label><input id="dev" placeholder="DEV-…"/></div>
+  </div>
+  <button class="btn" onclick="extend()">Verlängern</button>
+  <button class="btn3" onclick="revoke()">Sperren</button>
+  <button class="btn2" onclick="unrevoke()">Entsperren</button>
+  <button class="btn2" onclick="releaseDev()">Gerät freigeben (M3)</button>
+</div>
+<div class="card"><table><thead><tr><th>UID</th><th>Name</th><th>Plan</th><th>Exp</th><th>Geräte</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function base(){ return $("api").value.replace(/\/$/,""); }
+function secret(){ return $("secret").value; }
+function render(hits){
+  $("tb").innerHTML = (hits||[]).map(h => `<tr>
+    <td>${h.uid||""}</td><td>${h.n||h.name||""}</td><td>${h.plan||""}</td>
+    <td>${h.exp||""}</td><td>${(h.activations||[]).length}</td>
+    <td>${h.revoked?"gesperrt":"aktiv"}</td></tr>`).join("") || "<tr><td colspan=6>Keine Treffer</td></tr>";
+}
+async function search(){
+  const r = await fetch(base()+"/search?secret="+encodeURIComponent(secret())+"&q="+encodeURIComponent($("q").value));
+  const d = await r.json(); render(d.hits||[]);
+}
+async function expiring(){
+  const r = await fetch(base()+"/expiring?secret="+encodeURIComponent(secret())+"&days=14");
+  const d = await r.json(); render((d.expiring||[]).map(x=>({...x,revoked:false})));
+}
+async function listAll(){
+  const r = await fetch(base()+"/list?secret="+encodeURIComponent(secret()));
+  const d = await r.json();
+  const hits = Object.entries(d.licenses||{}).map(([uid,lic])=>({uid,...lic,revoked:(d.revoked||[]).includes(uid),activations:(d.activations||{})[uid]||[]}));
+  render(hits);
+}
+async function post(path, body){
+  const r = await fetch(base()+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,secret:secret()})});
+  const d = await r.json(); alert(JSON.stringify(d)); return d;
+}
+function revoke(){ post("/revoke",{uid:$("uid").value}); }
+function unrevoke(){ post("/unrevoke",{uid:$("uid").value}); }
+function extend(){ post("/extend",{uid:$("uid").value,exp:$("exp").value}); }
+function releaseDev(){ post("/release-device",{uid:$("uid").value,deviceId:$("dev").value}); }
+</script>
+</body>
+</html>

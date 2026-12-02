@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Einbau-Beispiel · Gebäudereinigung Kalkulator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 16px; color: #0f172a; line-height: 1.5; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; margin-top: 28px; }
+    code, pre { background: #f1f5f9; border-radius: 8px; font-size: 0.85rem; }
+    pre { padding: 14px; overflow-x: auto; border: 1px solid #e2e8f0; }
+    .note { background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; margin: 16px 0; }
+    iframe { width: 100%; min-height: 1100px; border: 1px solid #e2e8f0; border-radius: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Gebäudereinigung-Kalkulator – Einbau auf der Website</h1>
+  <p>So bindest du den Rechner auf deiner Seite ein.</p>
+
+  <h2>1. Datei hochladen</h2>
+  <p>Lade <strong>gebaeudereinigung-kalkulator.html</strong> in dein Webverzeichnis (z. B. <code>/kalkulator/</code> oder Root).</p>
+
+  <h2>2. Einbau per iframe (empfohlen)</h2>
+  <pre>&lt;iframe
+  src="/pfad/gebaeudereinigung-kalkulator.html?embed=1"
+  title="Gebäudereinigung Kalkulator"
+  width="100%"
+  height="1100"
+  style="border: none; border-radius: 14px; max-width: 100%;"
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"&gt;
+&lt;/iframe&gt;</pre>
+
+  <div class="note">
+    <strong>?embed=1</strong> aktiviert den Einbettungsmodus (angepasstes Layout für iframes).
+    Höhe bei Bedarf anpassen (z. B. 1200–1400 px), je nach Inhalt und Gerät.
+  </div>
+
+  <h2>3. Responsive Höhe (optional)</h2>
+  <pre>&lt;div style="position: relative; width: 100%; padding-bottom: 0;"&gt;
+  &lt;iframe
+    id="gr-kalkulator"
+    src="/pfad/gebaeudereinigung-kalkulator.html?embed=1"
+    title="Gebäudereinigung Kalkulator"
+    style="width: 100%; height: 1100px; border: none; border-radius: 14px;"
+    loading="lazy"&gt;
+  &lt;/iframe&gt;
+&lt;/div&gt;</pre>
+
+  <h2>4. WordPress / Page-Builder</h2>
+  <ul>
+    <li><strong>WordPress:</strong> Block „Eigenes HTML“ oder Plugin „Iframe“ – Code von oben einfügen.</li>
+    <li><strong>Elementor / Divi:</strong> HTML-Widget mit dem iframe-Code.</li>
+    <li><strong>Shopify / andere:</strong> Custom HTML / Liquid-Abschnitt.</li>
+  </ul>
+
+  <h2>5. Vollständig einbetten (ohne iframe)</h2>
+  <p>Den kompletten Inhalt von <code>gebaeudereinigung-kalkulator.html</code> in eine eigene Seite kopieren.
+  Dann greifen deine Website-Schriftarten und ggf. globales CSS – Farben kannst du im Rechner unter ⚙️ anpassen.</p>
+
+  <h2>6. Logo & Farben</h2>
+  <p>Im laufenden Rechner auf <strong>⚙️</strong> klicken:</p>
+  <ul>
+    <li>Primärfarbe wählen (passt zu deinem CI)</li>
+    <li>Logo-URL eintragen (HTTPS-Link zu deinem Logo)</li>
+  </ul>
+  <p>Die Einstellungen bleiben im Browser des Besuchers (localStorage). Für feste Vorgaben Logo/Farbe fest im HTML setzen.</p>
+
+  <h2>Live-Vorschau (lokal)</h2>
+  <p>Wenn die HTML-Datei im gleichen Ordner liegt:</p>
+  <iframe src="gebaeudereinigung-kalkulator.html?embed=1" title="Kalkulator"></iframe>
+</body>
+</html>

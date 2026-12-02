@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Partner-Dashboard</title>
+<style>body{font-family:system-ui;max-width:800px;margin:32px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:12px 0}
+a{color:#0d6efd}</style></head>
+<body>
+<h1>Partner- / Agentur-Dashboard (I3)</h1>
+<p>Für Reseller: Keys für Endkunden erzeugen, ohne das Haupt-Lizenz-Secret zu teilen.</p>
+<div class="card">
+<p><strong>Workflow</strong></p>
+<ol>
+<li>Agentur-Lizenz aktivieren (Plan agentur, maxDevices 10)</li>
+<li><a href="lizenz-generator.html">Lizenz-Center</a> öffnen → Keys mit Kunden-Domain erzeugen</li>
+<li>CSV der verkauften Keys exportieren</li>
+<li>Optional: <a href="checkout.html">Checkout-Simulation</a> für Endkunden</li>
+</ol>
+</div>
+<div class="card">
+<p>Online-Sperren: <code>POST /revoke</code> auf dem License-Server mit Admin-Secret.</p>
+<p><a href="landingpage.html">Landingpage</a> · <a href="gebaeudereinigung-kalkulator.html">Kalkulator</a></p>
+</div>
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lizenz-Center · GR-Kalkulator</title>
+<style>
+:root { --p:#0d6efd; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.4rem;margin-bottom:4px}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.card h2{font-size:1rem;margin-bottom:12px}
+label{display:block;font-size:.78rem;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:.88rem}
+button{padding:10px 14px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.88rem}
+.btn-p{background:var(--p);color:#fff}
+.btn-g{background:#16a34a;color:#fff}
+.btn-o{background:#fff;border:1px solid var(--border);color:var(--text)}
+.btn-d{background:#dc2626;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hint{font-size:.75rem;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:10px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#f8fafc;font-size:.75rem}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.7rem;font-weight:600}
+.ok{background:#dcfce7;color:#166534}.ko{background:#fee2e2;color:#991b1b}
+.proc{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px;font-size:.88rem;margin-top:16px}
+.proc ol{margin:8px 0 0 18px}
+textarea.key{font-family:ui-monospace,monospace;font-size:11px;min-height:90px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔐 Lizenz-Center</h1>
+  <p class="sub">Schlüssel erzeugen · verkaufte Lizenzen verwalten · Sperrliste · Verkaufsprozess</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Neuen Schlüssel erzeugen</h2>
+      <label>Domains (kommagetrennt)</label>
+      <input id="domains" value="localhost,meine-firma.de" />
+      <div class="hint">Desktop: localhost · Website: echte Domain ohne https://</div>
+      <label>Kundenname</label>
+      <input id="name" placeholder="Muster Reinigung GmbH" />
+      <label>E-Mail (optional)</label>
+      <input id="email" type="email" placeholder="kunde@firma.de" />
+      <label>Gültig bis</label>
+      <input id="exp" type="date" value="2027-12-31" />
+      <label>Max. Geräte</label>
+      <input id="max" type="number" min="1" value="1" />
+      <div class="hint">1 = nur einmal verwendbar</div>
+      <label>Tarif</label>
+      <select id="plan">
+        <option value="starter">Starter (1 Domain, 1 Gerät)</option>
+        <option value="business">Business (3 Domains, 3 Geräte)</option>
+        <option value="agency">Agentur (unbegrenzt Domains*, 10 Geräte)</option>
+      </select>
+      <div class="row">
+        <button class="btn-g" onclick="genKey()">Schlüssel erzeugen</button>
+        <button class="btn-o" onclick="copyKey()">Kopieren</button>
+      </div>
+      <label>Lizenzschlüssel</label>
+      <textarea class="key" id="out" readonly></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Verkaufte Lizenzen (lokal)</h2>
+      <div class="row">
+        <button class="btn-o" onclick="exportCSV()">CSV exportieren</button>
+        <button class="btn-o" onclick="exportJSON()">JSON</button>
+        <button class="btn-d" onclick="if(confirm('Alle Einträge löschen?')){localStorage.removeItem('gr_sold_keys');renderSold();}">Leeren</button>
+      </div>
+      <div style="overflow-x:auto;max-height:320px">
+        <table>
+          <thead><tr><th>UID</th><th>Kunde</th><th>Domain</th><th>Plan</th><th>Status</th></tr></thead>
+          <tbody id="soldBody"></tbody>
+        </table>
+      </div>
+      <label style="margin-top:14px">Schlüssel sperren (UID)</label>
+      <div class="row">
+        <input id="revokeUid" placeholder="LIC-XXXXXXXX" style="flex:1" />
+        <button class="btn-d" onclick="revoke()">Sperren</button>
+      </div>
+      <div class="hint">Gesperrte UIDs werden in der App abgelehnt (Sperrliste im Schlüssel-Check).</div>
+    </div>
+  </div>
+
+  <div class="card proc">
+    <strong>Verkaufsprozess (A4)</strong>
+    <ol>
+      <li>Kunde wählt Tarif auf der Landingpage (Starter / Business / Agentur).</li>
+      <li>Zahlung (Rechnung, PayPal, Stripe – extern).</li>
+      <li>Hier Schlüssel erzeugen: Domain(s) des Kunden, Max. Geräte laut Tarif, Name/E-Mail.</li>
+      <li>Schlüssel + Kurzanleitung per E-Mail senden (Vorlage unten).</li>
+      <li>Kunde öffnet App/Website → aktiviert einmalig → gebunden an Gerät + Domain.</li>
+      <li>Support: bei Gerätewechsel alten Key sperren, neuen mit maxDevices ausstellen.</li>
+    </ol>
+    <label>E-Mail-Vorlage an Kunden</label>
+    <textarea id="mailTpl" rows="8" readonly></textarea>
+    <div class="row"><button class="btn-o" onclick="navigator.clipboard.writeText(document.getElementById('mailTpl').value)">Vorlage kopieren</button></div>
+  </div>
+</div>
+<script>
+const LICENSE_SECRET = "GR-PRO-2026-X9K4-SECURE";
+function simpleHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16);}
+function generateLicenseKey({domains,name,exp,uid,maxDevices,plan}){
+  const lic={d:domains||["localhost"],n:name||"",exp:exp||"2027-12-31",uid:uid||("LIC-"+simpleHash(String(Date.now())+Math.random()).slice(0,8).toUpperCase()),maxDevices:maxDevices||1,plan:plan||"starter"};
+  const base=[lic.uid,lic.d.join(","),lic.n,lic.exp,lic.maxDevices].join("|");
+  lic.sig=simpleHash(base+"|"+LICENSE_SECRET);
+  return {key:btoa(unescape(encodeURIComponent(JSON.stringify(lic)))),lic};
+}
+function getSold(){try{return JSON.parse(localStorage.getItem("gr_sold_keys")||"[]");}catch{return[];}}
+function setSold(a){localStorage.setItem("gr_sold_keys",JSON.stringify(a));}
+function getRevoked(){try{return JSON.parse(localStorage.getItem("gr_revoked")||"[]");}catch{return[];}}
+function setRevoked(a){localStorage.setItem("gr_revoked",JSON.stringify(a));}
+function genKey(){
+  const plan=document.getElementById("plan").value;
+  let max=parseInt(document.getElementById("max").value,10)||1;
+  let domains=document.getElementById("domains").value.split(",").map(s=>s.trim()).filter(Boolean);
+  if(plan==="business"){max=Math.max(max,3);}
+  if(plan==="agency"){max=Math.max(max,10);if(!domains.includes("*"))domains.push("*");}
+  const {key,lic}=generateLicenseKey({domains,name:document.getElementById("name").value,exp:document.getElementById("exp").value,maxDevices:max,plan});
+  document.getElementById("out").value=key;
+  const sold=getSold();
+  sold.unshift({...lic,email:document.getElementById("email").value,created:new Date().toISOString(),key,status:"aktiv"});
+  setSold(sold);renderSold();updateMail(key,lic);
+}
+function copyKey(){const v=document.getElementById("out").value;if(v)navigator.clipboard.writeText(v);}
+function renderSold(){
+  const revoked=new Set(getRevoked());
+  const rows=getSold().map(s=>{
+    const st=revoked.has(s.uid)?"gesperrt":(s.status||"aktiv");
+    return `<tr><td>${s.uid}</td><td>${s.n||"–"}</td><td>${(s.d||[]).join(", ")}</td><td>${s.plan||"–"}</td><td><span class="badge ${st==="gesperrt"?"ko":"ok"}">${st}</span></td></tr>`;
+  }).join("")||"<tr><td colspan=5>Noch keine Lizenzen</td></tr>";
+  document.getElementById("soldBody").innerHTML=rows;
+}
+function revoke(){
+  const uid=document.getElementById("revokeUid").value.trim();
+  if(!uid)return;
+  const r=getRevoked();if(!r.includes(uid))r.push(uid);setRevoked(r);
+  const sold=getSold().map(s=>s.uid===uid?{...s,status:"gesperrt"}:s);setSold(sold);renderSold();
+}
+function exportCSV(){
+  const sold=getSold();
+  const lines=[["UID","Kunde","Email","Domains","Plan","MaxDevices","Exp","Status","Created"].join(";")];
+  sold.forEach(s=>lines.push([s.uid,s.n,s.email||"",(s.d||[]).join("|"),s.plan,s.maxDevices,s.exp,s.status||"aktiv",s.created||""].map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")));
+  const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="lizenzen.csv";a.click();
+}
+function exportJSON(){const blob=new Blob([JSON.stringify({sold:getSold(),revoked:getRevoked()},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="lizenzen.json";a.click();}
+function updateMail(key,lic){
+  document.getElementById("mailTpl").value=`Betreff: Ihr Lizenzschlüssel – Gebäudereinigung Pro-Kalkulator
+
+Guten Tag ${lic.n||""},
+
+vielen Dank für Ihre Bestellung (${lic.plan||"Starter"}).
+
+Lizenzschlüssel:
+${key||"[Schlüssel hier einfügen]"}
+
+Aktivierung:
+1. Programm bzw. Website öffnen
+2. Schlüssel einfügen und auf „Aktivieren“ klicken
+3. Die Lizenz ist an dieses Gerät und Ihre Domain gebunden
+
+Gültig bis: ${lic.exp||"–"}
+Max. Geräte: ${lic.maxDevices||1}
+Domains: ${(lic.d||[]).join(", ")}
+
+Bei Fragen antworten Sie einfach auf diese E-Mail.
+
+Mit freundlichen Grüßen`;
+}
+renderSold();updateMail("",{n:"",plan:"Starter",exp:"2027-12-31",maxDevices:1,d:["–"]});
+</script>
+</body>
+</html>

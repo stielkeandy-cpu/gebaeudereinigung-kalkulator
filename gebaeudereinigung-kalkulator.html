@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gebäudereinigung Pro-Kalkulator 2026</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0d6efd" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GR-Kalkulator" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #0d6efd; --primary-dark: #0a58ca; --primary-light: #e7f1ff;
+      --success: #198754; --bg: #f1f5f9; --card: #fff; --text: #0f172a;
+      --muted: #64748b; --border: #e2e8f0; --radius: 12px;
+      --shadow: 0 4px 20px rgba(15,23,42,.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    .app-header { background: linear-gradient(135deg, #0f172a, #1e3a5f); color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-box { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .app-header h1 { font-size: 1.1rem; font-weight: 700; }
+    .app-header .sub { font-size: .75rem; opacity: .7; }
+    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 8px; font-size: .82rem; font-weight: 500; border: none; cursor: pointer; }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,.22); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { filter: brightness(.92); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 5px 10px; font-size: .78rem; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 14px 12px 48px; }
+    .tabs { display: flex; gap: 3px; background: #fff; padding: 4px; border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tab { flex: 1; min-width: 88px; padding: 9px 10px; border: none; background: transparent; border-radius: 8px; font-size: .8rem; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .tab:hover { background: #f1f5f9; color: var(--text); }
+    .tab.active { background: var(--primary); color: #fff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .result-panel { position: static !important; } }
+    @media (max-width: 600px) { .row, .row-3 { grid-template-columns: 1fr !important; } }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; }
+    .card-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: #fafbfc; gap: 8px; }
+    .card-header h2 { font-size: .9rem; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .num { width: 20px; height: 20px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; }
+    .card-body { padding: 14px; }
+    label { display: block; font-size: .78rem; font-weight: 500; margin-bottom: 3px; }
+    .form-group { margin-bottom: 11px; }
+    select, input[type="number"], input[type="text"], input[type="color"], textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: .88rem; background: #fff; font-family: inherit; }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,110,253,.12); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hint { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+    .checkbox-row { display: flex; align-items: center; gap: 7px; font-size: .85rem; }
+    .checkbox-row input { width: auto; }
+    .result-panel { background: linear-gradient(160deg, #0f172a, #1e293b 55%, #0f172a); color: #fff; border: none; position: sticky; top: 78px; }
+    .result-panel .card-header { background: transparent; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .result-panel .card-header h2 { color: #fff; }
+    .result-panel .num { background: rgba(255,255,255,.15); color: #fff; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .kpi { background: rgba(255,255,255,.07); border-radius: 9px; padding: 10px; }
+    .kpi .label { font-size: .68rem; text-transform: uppercase; letter-spacing: .03em; opacity: .65; }
+    .kpi .value { font-size: 1.15rem; font-weight: 700; }
+    .kpi .unit { font-size: .75rem; font-weight: 400; opacity: .7; }
+    .price-hero { text-align: center; padding: 12px; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3); border-radius: 10px; margin-bottom: 12px; }
+    .price-hero .label { font-size: .8rem; opacity: .8; }
+    .price-hero .big { font-size: 1.85rem; font-weight: 800; color: #4ade80; }
+    .price-hero .sub { font-size: .85rem; opacity: .85; margin-top: 2px; }
+    .breakdown { font-size: .82rem; }
+    .breakdown table { width: 100%; border-collapse: collapse; }
+    .breakdown td { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .breakdown td:last-child { text-align: right; font-weight: 500; }
+    .breakdown tr.total td { border-top: 2px solid rgba(255,255,255,.2); border-bottom: none; font-weight: 700; padding-top: 8px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .badge { padding: 3px 8px; border-radius: 16px; font-size: .68rem; font-weight: 600; background: rgba(255,255,255,.12); }
+    .service-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .service-item:last-child { border-bottom: none; }
+    .service-item label { display: flex; align-items: center; gap: 7px; margin: 0; cursor: pointer; font-size: .85rem; flex: 1; }
+    .service-item input[type="checkbox"] { width: auto; }
+    .price-input { width: 80px; padding: 5px 6px; font-size: .8rem; }
+    .angebot-preview { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px; font-size: .86rem; line-height: 1.55; max-height: 560px; overflow-y: auto; }
+    .angebot-preview table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .angebot-preview th, .angebot-preview td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    .angebot-preview th { background: #f8fafc; font-weight: 600; font-size: .78rem; }
+    .angebot-preview .total-row td { font-weight: 700; background: #f0fdf4; border-top: 2px solid #86efac; }
+    .mat-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    .mat-table th, .mat-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    .mat-table th { background: #f8fafc; font-weight: 600; font-size: .76rem; }
+    .info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 10px 12px; font-size: .8rem; color: #1e40af; margin-top: 10px; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 9px; font-size: .85rem; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); transition: .25s; z-index: 999; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .settings-panel { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+    .settings-panel.open { display: flex; }
+    .settings-box { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+    .settings-box h3 { margin-bottom: 14px; font-size: 1.05rem; }
+    .obj-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; }
+    .obj-chip .name { font-weight: 600; font-size: .88rem; }
+    .obj-chip .meta { font-size: .75rem; color: var(--muted); }
+    .stat-card { background: #f8fafc; border-radius: 10px; padding: 14px; text-align: center; border: 1px solid var(--border); }
+    .stat-card .v { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .stat-card .l { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+
+    /* Embed mode for iframe on website */
+    body.embed-mode { background: transparent; }
+    body.embed-mode .app-header { position: relative; border-radius: 12px 12px 0 0; }
+    body.embed-mode .container { padding-bottom: 24px; }
+    .embed-wrapper {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+    }
+
+    @media print { .app-header, .tabs, .no-print, .settings-panel { display: none !important; } .result-panel { position: static; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <div class="logo-box" id="logoBox"><span id="logoEmoji">🧹</span><img id="logoImg" style="display:none" alt="Logo" /></div>
+    <div>
+      <h1>Gebäudereinigung Pro-Kalkulator</h1>
+      <div class="sub">v<span id="appVersion">1.3.0</span> · Angebot · Lizenz · 2026</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost no-print" onclick="toggleLang()" id="btnLang">EN</button>
+    <button class="btn btn-ghost no-print" onclick="openSettings()">⚙️</button>
+    <button class="btn btn-ghost no-print" onclick="saveProject()" title="Speichern">💾</button>
+    <button class="btn btn-ghost no-print" onclick="backupData()" title="Backup">⇩</button>
+    <button class="btn btn-ghost no-print" onclick="document.getElementById('restoreFile').click()" title="Restore">⇧</button>
+    <input type="file" id="restoreFile" accept="application/json" style="display:none" onchange="restoreData(event)" />
+    <button class="btn btn-ghost no-print" onclick="loadProject()">📂</button>
+    <button class="btn btn-ghost no-print" onclick="exportExcel()" title="Excel">📊</button>
+    <button class="btn btn-ghost no-print" onclick="exportDATEV()" title="DATEV CSV">DATEV</button>
+    <button class="btn btn-ghost no-print" onclick="window.print()">🖨</button>
+    <button class="btn btn-primary no-print" onclick="switchTab('angebot')">📄 Angebot</button>
+  </div>
+</header>
+<div class="container">
+  <div class="tabs no-print">
+    <button class="tab active" data-tab="objekt" onclick="switchTab('objekt')">1. Objekt</button>
+    <button class="tab" data-tab="leistungen" onclick="switchTab('leistungen')">2. Leistungen</button>
+    <button class="tab" data-tab="kosten" onclick="switchTab('kosten')">3. Kosten</button>
+    <button class="tab" data-tab="ergebnis" onclick="switchTab('ergebnis')">4. Ergebnis</button>
+    <button class="tab" data-tab="angebot" onclick="switchTab('angebot')">5. Angebot</button>
+    <button class="tab" data-tab="material" onclick="switchTab('material')">Material</button>
+    <button class="tab" data-tab="vergleich" onclick="switchTab('vergleich')">Vergleich</button>
+    <button class="tab" data-tab="statistik" onclick="switchTab('statistik')">Statistik</button>
+    <button class="tab" data-tab="lv" onclick="switchTab('lv')">LV</button>
+    <button class="tab" data-tab="nachkalk" onclick="switchTab('nachkalk')">Nachkalk.</button>
+  </div>
+
+  <div id="tab-objekt" class="tab-content active">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2><span class="num">1</span> Objektinformationen</h2>
+            <button class="btn btn-sm btn-outline no-print" onclick="addCurrentAsObject()">+ Objekt</button>
+          </div>
+          <div class="card-body">
+            <div class="form-group"><label>Objektname</label><input type="text" id="objektname" placeholder="Bürogebäude Musterstraße 12" />
+            </div>
+            <div class="form-group">
+              <label>Weitere Standorte (N4, je Zeile)</label>
+              <textarea id="standorte" rows="2" placeholder="Standort 2&#10;Standort 3"></textarea></div>
+            <div class="row">
+              <div class="form-group">
+                <label>Objektart</label>
+                <select id="objektart">
+                  <option value="buero">Büro / Verwaltung</option>
+                  <option value="praxis">Arztpraxis</option>
+                  <option value="schule">Schule / Kita</option>
+                  <option value="hotel">Hotel / Gastro</option>
+                  <option value="einzelhandel">Einzelhandel</option>
+                  <option value="industrie">Industrie / Halle</option>
+                  <option value="wohn">Wohngebäude / Treppe</option>
+                  <option value="fitness">Fitnessstudio</option>
+                  <option value="pflege">Pflegeheim</option>
+                  <option value="lager">Lager / Logistik</option>
+                  <option value="buero_open">Open-Space Büro</option>
+                  <option value="sonstig">Sonstiges</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Region</label>
+                <select id="region">
+                  <option value="1.0">Ø Deutschland</option>
+                  <option value="1.15">Ballungsraum</option>
+                  <option value="1.08">Gehoben</option>
+                  <option value="0.95">Mittel</option>
+                  <option value="0.88">Ländlich / Ost</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label>PLZ (Zuschlag)</label>
+                <input type="text" id="plz" placeholder="z.B. 80331" maxlength="5" />
+                <div class="hint">Auto-Region über PLZ-Präfix</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label>Reinigungsart</label>
+                <select id="reinigungsart">
+                  <option value="unterhalt">Unterhaltsreinigung</option>
+                  <option value="grund">Grundreinigung</option>
+                  <option value="bau">Bauendreinigung</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Häufigkeit / Woche</label>
+                <select id="frequenz">
+                  <option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option>
+                  <option value="4">4×</option><option value="5">5×</option><option value="0">Einmalig</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label>Verschmutzung</label>
+                <select id="verschmutzung">
+                  <option value="0.85">Leicht</option><option value="1.0" selected>Normal</option>
+                  <option value="1.25">Stark</option><option value="1.5">Sehr stark</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Möblierung</label>
+                <select id="moeblierung">
+                  <option value="1.15">Stark</option><option value="1.0" selected>Normal</option><option value="0.9">Wenig</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <div class="card-header">
+            <h2><span class="num">2</span> Flächen</h2>
+            <div style="display:flex;gap:6px;align-items:center">
+            <label class="checkbox-row" style="margin:0;font-size:.8rem;"><input type="checkbox" id="detailToggle" /> Detailliert</label>
+            <button type="button" class="btn btn-sm btn-outline no-print" onclick="document.getElementById('roomCsv').click()">CSV Raumbuch</button>
+            <input type="file" id="roomCsv" accept=".csv,text/csv" style="display:none" onchange="importRoomsCSV(event)" />
+          </div>
+          </div>
+          <div class="card-body">
+            <div id="einfachFlaeche">
+              <div class="form-group"><label>Gesamtfläche (m²)</label><input type="number" id="gesamtflaeche" value="350" min="1" /></div>
+            </div>
+            <div id="detailFlaechen" style="display:none;">
+              <div class="row">
+                <div class="form-group"><label>Büro</label><input type="number" id="fl_buero" value="200" min="0" /></div>
+                <div class="form-group"><label>Flure</label><input type="number" id="fl_flur" value="50" min="0" /></div>
+              </div>
+              <div class="row">
+                <div class="form-group"><label>Sanitär</label><input type="number" id="fl_sanitaer" value="30" min="0" /></div>
+                <div class="form-group"><label>Treppenhaus</label><input type="number" id="fl_treppe" value="25" min="0" /></div>
+              </div>
+              <div class="row">
+                <div class="form-group"><label>Küche</label><input type="number" id="fl_kueche" value="15" min="0" /></div>
+                <div class="form-group"><label>Lager/Technik</label><input type="number" id="fl_sonst" value="10" min="0" /></div>
+              </div>
+              <div class="row">
+                <div class="form-group"><label>Umkleiden</label><input type="number" id="fl_umkleide" value="0" min="0" /></div>
+                <div class="form-group"><label>Patientenzimmer</label><input type="number" id="fl_patient" value="0" min="0" /></div>
+              </div>
+              <div class="row">
+                <div class="form-group"><label>Halle/Open Space</label><input type="number" id="fl_halle" value="0" min="0" /></div>
+                <div class="form-group"><label>Sonstiges</label><input type="number" id="fl_extra" value="0" min="0" /></div>
+              </div>
+            </div>
+            <div class="row" style="margin-top:6px;">
+              <div class="form-group"><label>Fenster</label><input type="number" id="fenster" value="12" min="0" /></div>
+              <div class="form-group"><label>Sanitär-Einheiten</label><input type="number" id="sanitaerEinheiten" value="4" min="0" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card result-panel">
+          <div class="card-header"><h2><span class="num">✓</span> Live-Kalkulation</h2></div>
+          <div class="card-body">
+            <div class="kpi-grid">
+              <div class="kpi"><div class="label">Zeit / Gang</div><div class="value"><span id="res_zeit_gang">–</span> <span class="unit">h</span></div></div>
+              <div class="kpi"><div class="label">Zeit / Monat</div><div class="value"><span id="res_zeit_monat">–</span> <span class="unit">h</span></div></div>
+              <div class="kpi"><div class="label">Personal (4h)</div><div class="value"><span id="res_personal">–</span></div></div>
+              <div class="kpi"><div class="label">Material / Mo.</div><div class="value"><span id="res_material">–</span> <span class="unit">€</span></div></div>
+            </div>
+            <div class="price-hero">
+              <div class="label">Angebotspreis netto / Monat</div>
+              <div class="big" id="res_preis_netto">– €</div>
+              <div class="sub">Brutto: <strong id="res_preis_brutto">– €</strong> · m²: <strong id="res_preis_qm">– €</strong></div>
+            </div>
+            <div class="breakdown">
+              <table>
+                <tr><td>Lohnkosten</td><td id="bd_lohn">–</td></tr>
+                <tr><td>Material</td><td id="bd_material">–</td></tr>
+                <tr><td>Zusatzleistungen</td><td id="bd_zusatz">–</td></tr>
+                <tr><td>Gemeinkosten</td><td id="bd_gk">–</td></tr>
+                <tr><td>Gewinn</td><td id="bd_gewinn">–</td></tr>
+                <tr><td>Anfahrt</td><td id="bd_anfahrt">–</td></tr>
+                <tr class="total"><td>Summe netto</td><td id="bd_summe">–</td></tr>
+              </table>
+            </div>
+            <div class="badges">
+              <span class="badge" id="badge_objekt">Büro</span>
+              <span class="badge" id="badge_art">Unterhalt</span>
+              <span class="badge" id="badge_freq">2×/Wo</span>
+              <span class="badge" id="badge_region">Ø DE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-leistungen" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h2><span class="num">+</span> Zusatzleistungen</h2></div>
+        <div class="card-body">
+          <div class="service-item"><label><input type="checkbox" id="zl_fenster" onchange="berechnen()" /> Fensterreinigung</label><input type="number" class="price-input" id="zl_fenster_preis" value="5.50" step="0.5" onchange="berechnen()" /></div>
+          <div class="service-item"><label><input type="checkbox" id="zl_glas" onchange="berechnen()" /> Glasflächen (m²)</label><input type="number" class="price-input" id="zl_glas_qm" value="0" onchange="berechnen()" /></div>
+          <div class="service-item"><label><input type="checkbox" id="zl_teppich" onchange="berechnen()" /> Teppich (m²)</label><input type="number" class="price-input" id="zl_teppich_qm" value="0" onchange="berechnen()" /></div>
+          <div class="service-item"><label><input type="checkbox" id="zl_desinfektion" onchange="berechnen()" /> Desinfektion (%)</label><input type="number" class="price-input" id="zl_desinfektion_pct" value="15" onchange="berechnen()" /></div>
+          <div class="service-item"><label><input type="checkbox" id="zl_hoch" onchange="berechnen()" /> Hochreinigung (%)</label><input type="number" class="price-input" id="zl_hoch_pct" value="20" onchange="berechnen()" /></div>
+          <div class="service-item"><label><input type="checkbox" id="zl_maschinen" onchange="berechnen()" /> Maschinen (€/Mo.)</label><input type="number" class="price-input" id="zl_maschinen_preis" value="45" onchange="berechnen()" /></div>
+          <div class="service-item"><label><input type="checkbox" id="zl_sonder" onchange="berechnen()" /> Sonstige (€/Mo.)</label><input type="number" class="price-input" id="zl_sonder_preis" value="0" onchange="berechnen()" /></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Leistungswerte m²/h</h2></div>
+        <div class="card-body">
+          <table class="mat-table">
+            <thead><tr><th>Raum</th><th>Unterhalt</th><th>Grund</th><th>Bau</th></tr></thead>
+            <tbody>
+              <tr><td>Büro</td><td>200–250</td><td>70–90</td><td>45–60</td></tr>
+              <tr><td>Flure</td><td>350–450</td><td>120–160</td><td>80–100</td></tr>
+              <tr><td>Sanitär</td><td>60–80</td><td>25–35</td><td>15–25</td></tr>
+              <tr><td>Treppe</td><td>130–160</td><td>50–70</td><td>30–45</td></tr>
+              <tr><td>Halle/Open</td><td>400–600</td><td>150–200</td><td>80–120</td></tr>
+              <tr><td>Patient</td><td>100–140</td><td>40–55</td><td>25–35</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-kosten" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h2><span class="num">€</span> Kostenparameter</h2></div>
+        <div class="card-body">
+          <div class="row">
+            <div class="form-group"><label>LG1 Tariflohn €/h</label><input type="number" id="lohnLG1" value="15" step="0.1" /></div>
+            <div class="form-group"><label>LG6 Glas €/h</label><input type="number" id="lohnLG6" value="18.40" step="0.1" /></div>
+          </div>
+          <div class="form-group"><label>Stundenverrechnungssatz (€)</label><input type="number" id="stundensatz" value="33" min="18" step="0.5" /><div class="hint">2026: 28–38 € · aus LG ableitbar</div></div>
+          <div class="form-group"><label>Anteil LG6-Arbeit %</label><input type="number" id="anteilLG6" value="0" min="0" max="100" step="5" /><div class="hint">Rest = LG1-Niveau in Kalkulation (Info)</div></div>
+          <div class="row">
+            <div class="form-group"><label>Material %</label><input type="number" id="materialProzent" value="6" step="0.5" /></div>
+            <div class="form-group"><label>Gemeinkosten %</label><input type="number" id="gemeinkosten" value="8" step="0.5" /></div>
+          </div>
+          <div class="row">
+            <div class="form-group"><label>Gewinn %</label><input type="number" id="gewinn" value="12" step="0.5" /></div>
+            <div class="form-group"><label>MwSt. %</label><input type="number" id="mwst" value="19" /></div>
+          </div>
+          <div class="row">
+            <div class="form-group"><label>Anfahrt km (einfach)</label><input type="number" id="anfahrtKm" value="12" min="0" /></div>
+            <div class="form-group"><label>€/km (hin+rück)</label><input type="number" id="anfahrtSatz" value="0.55" step="0.05" /></div>
+          </div>
+          <div class="form-group"><label>+ Pauschale Anfahrt €/Mo.</label><input type="number" id="anfahrt" value="0" min="0" /></div>
+          <div class="form-group"><label>Leistungswert überschreiben (m²/h)</label><input type="number" id="leistungswertOverride" placeholder="Automatisch" min="20" /></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Tarif 2026</h2></div>
+        <div class="card-body" style="font-size:.86rem;">
+          <p style="margin-bottom:10px;"><strong>LG 1</strong> 15,00 €/h · <strong>LG 6</strong> Glas 18,40 €/h</p>
+          <table class="mat-table">
+            <tr><td>Bruttolohn</td><td>15,00 €</td></tr>
+            <tr><td>+ Lohnnebenkosten</td><td>≈ 6 €</td></tr>
+            <tr><td>+ Gemeinkosten</td><td>≈ 3–5 €</td></tr>
+            <tr><td>+ Material/Maschinen</td><td>≈ 2–3 €</td></tr>
+            <tr><td>+ Gewinn</td><td>≈ 3–5 €</td></tr>
+            <tr style="font-weight:700;"><td>Stundensatz</td><td>≈ 30–35 €</td></tr>
+          </table>
+          <div class="info-box">Unter ~26 € oft unwirtschaftlich.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-ergebnis" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h2>Kostenaufstellung</h2></div>
+        <div class="card-body"><table class="mat-table"><thead><tr><th>Position</th><th>Menge</th><th>Preis</th><th>Gesamt</th></tr></thead><tbody id="detailBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Kennzahlen</h2></div>
+        <div class="card-body">
+          <div class="kpi-grid">
+            <div class="kpi" style="background:#f8fafc;color:var(--text);"><div class="label">€ / m²</div><div class="value" style="color:var(--primary);" id="kpi_qm">–</div></div>
+            <div class="kpi" style="background:#f8fafc;color:var(--text);"><div class="label">€ / Gang</div><div class="value" style="color:var(--primary);" id="kpi_gang">–</div></div>
+            <div class="kpi" style="background:#f8fafc;color:var(--text);"><div class="label">h / m²</div><div class="value" style="color:var(--primary);" id="kpi_h_qm">–</div></div>
+            <div class="kpi" style="background:#f8fafc;color:var(--text);"><div class="label">Deckungsbeitrag</div><div class="value" style="color:var(--success);" id="kpi_db">–</div></div>
+          </div>
+          <p style="font-size:.84rem;color:var(--muted);margin-top:12px;" id="personalText">–</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-angebot" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h2>Angebotsdaten</h2></div>
+        <div class="card-body">
+          <div class="form-group"><label>Firma</label><input type="text" id="firma" value="Reinigungs-Express-Mitteldeutschland" /></div>
+          <div class="form-group"><label>Kunde</label><input type="text" id="kunde" placeholder="Firma XY, z.Hd. …" /></div>
+          <div class="row">
+            <div class="form-group"><label>Nr.</label><input type="text" id="angNr" value="A-2026-001" /></div>
+            <div class="form-group"><label>Gültig bis</label><input type="text" id="gueltig" /></div>
+          </div>
+          <div class="row">
+            <div class="form-group"><label>Indexierung % / Jahr</label><input type="number" id="indexierung" value="2.5" step="0.1" /></div>
+            <div class="form-group"><label>Laufzeit Monate</label><input type="number" id="laufzeit" value="12" min="1" /></div>
+          </div>
+          <div class="form-group"><label>Bemerkung</label><textarea id="bemerkung" rows="2"></textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <button class="btn btn-primary" onclick="generateAngebot()">Aktualisieren</button>
+            <button class="btn btn-outline" onclick="copyAngebot()">Kopieren</button>
+            <button class="btn btn-outline" onclick="exportPDF()">PDF</button>
+            <button class="btn btn-outline" onclick="window.print()">Drucken</button>
+            <button class="btn btn-outline" onclick="mailtoOffer()">E-Mail</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Vorschau</h2></div>
+        <div class="card-body" style="padding:0;"><div class="angebot-preview" id="angebotPreview"><p style="color:var(--muted);">Kalkulation ausfüllen und aktualisieren.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-material" class="tab-content">
+    <div class="card">
+      <div class="card-header"><h2>Materialverbrauch</h2></div>
+      <div class="card-body"><table class="mat-table"><thead><tr><th>Produkt</th><th>Verbrauch</th><th>Preis</th><th>€ / Mo.</th></tr></thead><tbody id="materialBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <div id="tab-vergleich" class="tab-content">
+    <div class="card">
+      <div class="card-header">
+        <h2>Objekt-Vergleich</h2>
+        <div>
+          <button class="btn btn-sm btn-outline" onclick="addCurrentAsObject()">+ Aktuell</button>
+          <button class="btn btn-sm btn-outline" onclick="clearObjects()">Leeren</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="objList"></div>
+        <div id="compareTableWrap" style="margin-top:14px;overflow-x:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-statistik" class="tab-content">
+    <div class="grid-3" id="statGrid" style="margin-bottom:14px;"></div>
+    <div class="card">
+      <div class="card-header"><h2>Historie (lokal)</h2></div>
+      <div class="card-body">
+        <table class="mat-table"><thead><tr><th>Zeit</th><th>Objekt</th><th>m²</th><th>Netto</th><th>€/m²</th></tr></thead><tbody id="histBody"></tbody></table>
+        <button class="btn btn-sm btn-outline" style="margin-top:10px;" onclick="clearHistory()">Historie löschen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- TAB LV -->
+  <div id="tab-lv" class="tab-content">
+    <div class="card">
+      <div class="card-header">
+        <h2>Leistungsverzeichnis (N1)</h2>
+        <div>
+          <button class="btn btn-sm btn-outline" onclick="addLVRow()">+ Position</button>
+          <button class="btn btn-sm btn-outline" onclick="lvToOffer()">In Angebot übernehmen</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <table class="mat-table">
+          <thead><tr><th>Pos</th><th>Bezeichnung</th><th>Menge</th><th>Einheit</th><th>€/Einh.</th><th>Gesamt</th><th></th></tr></thead>
+          <tbody id="lvBody"></tbody>
+          <tfoot><tr style="font-weight:700"><td colspan="5">Summe LV netto</td><td id="lvSum">–</td><td></td></tr></tfoot>
+        </table>
+        <p class="hint" style="margin-top:8px">Freie Positionen für Sonderleistungen, pauschale Posten, etc.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB NACHKALKULATION -->
+  <div id="tab-nachkalk" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h2>Ist-Werte (N2)</h2></div>
+        <div class="card-body">
+          <div class="form-group"><label>Ist-Stunden / Monat</label><input type="number" id="istStunden" value="0" step="0.5" onchange="calcNach()"/></div>
+          <div class="form-group"><label>Ist-Material € / Monat</label><input type="number" id="istMaterial" value="0" step="1" onchange="calcNach()"/></div>
+          <div class="form-group"><label>Ist-Sonstige € / Monat</label><input type="number" id="istSonst" value="0" step="1" onchange="calcNach()"/></div>
+          <div class="form-group"><label>Tatsächlicher Erlös netto € / Monat</label><input type="number" id="istErloes" value="0" step="1" onchange="calcNach()"/></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Vergleich Angebot vs. Ist</h2></div>
+        <div class="card-body">
+          <table class="mat-table">
+            <thead><tr><th></th><th>Angebot</th><th>Ist</th><th>Delta</th></tr></thead>
+            <tbody id="nachBody">
+              <tr><td colspan="4">Zuerst kalkulieren und Ist-Werte eintragen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="settings-panel" id="settingsPanel" onclick="if(event.target===this)closeSettings()">
+  <div class="settings-box">
+    <h3>Einstellungen</h3>
+    <div class="form-group"><label>Primärfarbe</label><input type="color" id="brandColor" value="#0d6efd" onchange="applyTheme()" /></div>
+    <div class="form-group"><label>Logo-URL</label><input type="text" id="logoUrl" placeholder="https://…/logo.png" onchange="applyLogo()" /></div>
+    <div class="form-group">
+      <label>Vorlage laden</label>
+      <select id="templateSelect" onchange="loadTemplate()">
+        <option value="">— wählen —</option>
+        <option value="buero2">Büro 2×/Woche 250 m²</option>
+        <option value="praxis5">Praxis 5×/Woche 120 m²</option>
+        <option value="schule5">Schule 5×/Woche 800 m²</option>
+        <option value="bau">Bauendreinigung 200 m²</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Eigene Vorlage speichern</label>
+      <div class="row"><input type="text" id="tplName" placeholder="Mein Standard" /><button class="btn btn-primary" onclick="saveAsTemplate()">OK</button></div>
+    </div>
+    <button class="btn btn-outline" style="margin-top:8px;width:100%;" onclick="closeSettings()">Schließen</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const LEISTUNG = {
+  unterhalt: {
+    buero:{buero:230,flur:400,sanitaer:70,treppe:150,kueche:90,sonst:250,umkleide:100,patient:120,halle:500,extra:220},
+    praxis:{buero:160,flur:300,sanitaer:55,treppe:130,kueche:70,sonst:180,umkleide:90,patient:110,halle:300,extra:160},
+    schule:{buero:200,flur:350,sanitaer:65,treppe:140,kueche:80,sonst:220,umkleide:90,patient:100,halle:400,extra:200},
+    hotel:{buero:180,flur:320,sanitaer:50,treppe:120,kueche:60,sonst:200,umkleide:80,patient:100,halle:350,extra:180},
+    einzelhandel:{buero:220,flur:380,sanitaer:60,treppe:140,kueche:80,sonst:280,umkleide:90,patient:100,halle:450,extra:250},
+    industrie:{buero:280,flur:500,sanitaer:80,treppe:160,kueche:100,sonst:450,umkleide:100,patient:100,halle:600,extra:400},
+    wohn:{buero:200,flur:280,sanitaer:60,treppe:120,kueche:70,sonst:200,umkleide:80,patient:100,halle:300,extra:180},
+    fitness:{buero:180,flur:300,sanitaer:50,treppe:130,kueche:70,sonst:200,umkleide:70,patient:100,halle:350,extra:180},
+    pflege:{buero:150,flur:280,sanitaer:45,treppe:110,kueche:60,sonst:160,umkleide:70,patient:90,halle:250,extra:140},
+    lager:{buero:250,flur:450,sanitaer:80,treppe:150,kueche:90,sonst:500,umkleide:100,patient:100,halle:650,extra:450},
+    buero_open:{buero:280,flur:420,sanitaer:70,treppe:150,kueche:90,sonst:300,umkleide:100,patient:100,halle:550,extra:280},
+    sonstig:{buero:220,flur:380,sanitaer:65,treppe:140,kueche:80,sonst:250,umkleide:90,patient:110,halle:400,extra:220}
+  },
+  grund:{factor:0.36}, bau:{factor:0.24}
+};
+const OBJEKT_LABELS = {buero:"Büro",praxis:"Praxis",schule:"Schule",hotel:"Hotel",einzelhandel:"Handel",industrie:"Industrie",wohn:"Wohn",fitness:"Fitness",pflege:"Pflege",lager:"Lager",buero_open:"Open-Space",sonstig:"Sonstiges"};
+const REGION_LABELS = {"1.0":"Ø DE","1.15":"Ballung","1.08":"Gehoben","0.95":"Mittel","0.88":"Ländlich"};
+let lang="de";
+function $(id){return document.getElementById(id);}
+function val(id){return parseFloat($(id).value)||0;}
+function sel(id){return $(id).value;}
+function formatEuro(v){return new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",minimumFractionDigits:2}).format(v);}
+function formatNum(v,d=1){return new Intl.NumberFormat("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function toggleLang(){lang=lang==="de"?"en":"de";$("btnLang").textContent=lang==="de"?"EN":"DE";toast(lang==="de"?"Deutsch":"English (UI labels partial)");}
+function switchTab(name){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
+  document.querySelector(`.tab[data-tab="${name}"]`)?.classList.add("active");
+  $(`tab-${name}`)?.classList.add("active");
+  if(name==="angebot")generateAngebot();
+  if(name==="material")updateMaterial();
+  if(name==="ergebnis")updateDetailTable();
+  if(name==="vergleich")renderCompare();
+  if(name==="statistik")renderStats();
+  if(name==="lv"){loadLV();renderLV();}
+  if(name==="nachkalk")calcNach();
+}
+let lastResult={}, savedObjects=JSON.parse(localStorage.getItem("gr_objects")||"[]"), historyLog=JSON.parse(localStorage.getItem("gr_history")||"[]");
+
+
+function plzFactor(plz){
+  if(!plz || plz.length < 2) return 1;
+  const p = plz.replace(/\D/g,"").slice(0,2);
+  // grobe PLZ-Zuschläge DE
+  const high = ["01","02","10","12","13","20","21","22","30","40","50","60","70","80","80","81","82","90"];
+  const mid = ["04","06","14","15","23","24","25","27","28","31","33","34","35","41","42","44","45","46","47","48","51","52","53","55","56","57","58","59","61","63","64","65","66","67","68","69","71","72","73","74","75","76","77","78","79","83","84","85","86","87","88","89","91","92","93","94","95","96","97","98","99"];
+  if(["80","81","82","83","85","86","70","71","72","60","61","62","20","21","22","10","12"].includes(p)) return 1.12;
+  if(["40","41","42","50","51","52","30","31"].includes(p)) return 1.06;
+  if(["39","06","07","08","09","98","99","16","17","18","19"].includes(p)) return 0.92;
+  return 1.0;
+}
+
+function berechnen(){
+  const objektart=sel("objektart"), reinigungsart=sel("reinigungsart"), frequenz=parseFloat(sel("frequenz"));
+  const verschmutzung=parseFloat(sel("verschmutzung")), moeblierung=parseFloat(sel("moeblierung")), region=parseFloat(sel("region"));
+  const plzF=(typeof plzFactor==="function"?plzFactor((document.getElementById("plz")&&document.getElementById("plz").value)||""):1);const stundensatz=val("stundensatz")*region*plzF, materialPct=val("materialProzent")/100, gkPct=val("gemeinkosten")/100;
+  const gewinnPct=val("gewinn")/100, mwstPct=val("mwst")/100, anfahrtFix=val("anfahrt");
+  const anfahrtKm=val("anfahrtKm"), anfahrtSatz=val("anfahrtSatz");
+  const gangeProMonat=frequenz===0?1:frequenz*4.33;
+  const anfahrtTotal=anfahrtFix+(anfahrtKm*2*anfahrtSatz*(frequenz===0?1:gangeProMonat));
+  const overrideLW=val("leistungswertOverride"), detailMode=$("detailToggle").checked;
+  let flaechen={}, gesamt=0;
+  if(detailMode){
+    flaechen={buero:val("fl_buero"),flur:val("fl_flur"),sanitaer:val("fl_sanitaer"),treppe:val("fl_treppe"),kueche:val("fl_kueche"),sonst:val("fl_sonst"),umkleide:val("fl_umkleide"),patient:val("fl_patient"),halle:val("fl_halle"),extra:val("fl_extra")};
+    gesamt=Object.values(flaechen).reduce((a,b)=>a+b,0);
+  } else {
+    gesamt=val("gesamtflaeche");
+    const verteilung={
+      buero:{buero:.68,flur:.15,sanitaer:.08,treppe:.04,kueche:.03,sonst:.02},
+      praxis:{buero:.50,flur:.14,sanitaer:.20,treppe:.04,kueche:.06,sonst:.06},
+      schule:{buero:.60,flur:.18,sanitaer:.10,treppe:.05,kueche:.04,sonst:.03},
+      hotel:{buero:.45,flur:.18,sanitaer:.18,treppe:.07,kueche:.07,sonst:.05},
+      einzelhandel:{buero:.65,flur:.15,sanitaer:.08,treppe:.03,kueche:.05,sonst:.04},
+      industrie:{buero:.15,flur:.12,sanitaer:.05,treppe:.04,kueche:.04,sonst:.10,halle:.50},
+      wohn:{buero:.25,flur:.22,sanitaer:.10,treppe:.30,kueche:.08,sonst:.05},
+      fitness:{buero:.25,flur:.15,sanitaer:.12,treppe:.05,kueche:.05,umkleide:.18,halle:.20},
+      pflege:{buero:.20,flur:.15,sanitaer:.12,treppe:.08,kueche:.08,patient:.30,sonst:.07},
+      lager:{buero:.10,flur:.15,sanitaer:.05,treppe:.05,kueche:.03,halle:.55,sonst:.07},
+      buero_open:{buero:.30,flur:.15,sanitaer:.08,treppe:.04,kueche:.03,halle:.35,sonst:.05},
+      sonstig:{buero:.55,flur:.18,sanitaer:.10,treppe:.05,kueche:.05,sonst:.07}
+    };
+    const v=verteilung[objektart]||verteilung.sonstig;
+    for(const k in v) flaechen[k]=gesamt*v[k];
+  }
+  let lwBase={...(LEISTUNG.unterhalt[objektart]||LEISTUNG.unterhalt.sonstig)};
+  let faktor=1;
+  if(reinigungsart==="grund")faktor=LEISTUNG.grund.factor;
+  if(reinigungsart==="bau")faktor=LEISTUNG.bau.factor;
+  let zeitGang=0;
+  if(overrideLW>0) zeitGang=gesamt/overrideLW;
+  else {
+    for(const [typ,qm] of Object.entries(flaechen)){
+      if(qm<=0)continue;
+      const lw=(lwBase[typ]||200)*faktor/moeblierung;
+      zeitGang+=qm/lw;
+    }
+  }
+  zeitGang*=verschmutzung;
+  if(zeitGang>0&&zeitGang<0.4)zeitGang=0.4;
+  const zeitMonat=zeitGang*gangeProMonat;
+  const personal=Math.max(1,Math.ceil(zeitGang/4));
+  let zusatzMonat=0;
+  const fensterAnz=val("fenster");
+  if($("zl_fenster").checked)zusatzMonat+=val("zl_fenster_preis")*fensterAnz;
+  if($("zl_glas").checked)zusatzMonat+=val("zl_glas_qm")*2.8;
+  if($("zl_teppich").checked)zusatzMonat+=(val("zl_teppich_qm")*5.5)/12;
+  if($("zl_maschinen").checked)zusatzMonat+=val("zl_maschinen_preis");
+  if($("zl_sonder").checked)zusatzMonat+=val("zl_sonder_preis");
+  let zeitFaktor=1;
+  if($("zl_desinfektion").checked)zeitFaktor+=val("zl_desinfektion_pct")/100;
+  if($("zl_hoch").checked)zeitFaktor+=val("zl_hoch_pct")/100;
+  const zeitMonatAdj=zeitMonat*zeitFaktor;
+  const lohnkosten=zeitMonatAdj*stundensatz;
+  const materialkosten=lohnkosten*materialPct;
+  const basis=lohnkosten+materialkosten+zusatzMonat;
+  const gemeinkosten=basis*gkPct;
+  const vorGewinn=basis+gemeinkosten+anfahrtTotal;
+  const gewinn=vorGewinn*gewinnPct;
+  const netto=vorGewinn+gewinn;
+  const brutto=netto*(1+mwstPct);
+  const preisProQm=gesamt>0?netto/gesamt:0;
+  const preisProGang=gangeProMonat>0?netto/gangeProMonat:netto;
+  lastResult={gesamt,zeitGang,zeitMonat:zeitMonatAdj,personal,lohnkosten,materialkosten,zusatzMonat,gemeinkosten,gewinn,anfahrt:anfahrtTotal,netto,brutto,preisProQm,preisProGang,gangeProMonat,objektart,reinigungsart,frequenz,region,stundensatz,mwstPct,flaechen,fensterAnz,name:$("objektname").value||OBJEKT_LABELS[objektart]};
+  $("res_zeit_gang").textContent=formatNum(zeitGang,2);
+  $("res_zeit_monat").textContent=formatNum(zeitMonatAdj,1);
+  $("res_personal").textContent=personal;
+  $("res_material").textContent=formatNum(materialkosten,0);
+  $("res_preis_netto").textContent=formatEuro(netto);
+  $("res_preis_brutto").textContent=formatEuro(brutto);
+  $("res_preis_qm").textContent=formatEuro(preisProQm);
+  $("bd_lohn").textContent=formatEuro(lohnkosten);
+  $("bd_material").textContent=formatEuro(materialkosten);
+  $("bd_zusatz").textContent=formatEuro(zusatzMonat);
+  $("bd_gk").textContent=formatEuro(gemeinkosten);
+  $("bd_gewinn").textContent=formatEuro(gewinn);
+  $("bd_anfahrt").textContent=formatEuro(anfahrtTotal);
+  $("bd_summe").textContent=formatEuro(netto);
+  $("badge_objekt").textContent=OBJEKT_LABELS[objektart]||objektart;
+  $("badge_art").textContent=reinigungsart==="unterhalt"?"Unterhalt":reinigungsart==="grund"?"Grund":"Bau";
+  $("badge_freq").textContent=frequenz===0?"1×":frequenz+"×/Wo";
+  $("badge_region").textContent=REGION_LABELS[sel("region")]||"Ø";
+  if($("kpi_qm")){
+    $("kpi_qm").textContent=formatEuro(preisProQm);
+    $("kpi_gang").textContent=formatEuro(preisProGang);
+    $("kpi_h_qm").textContent=gesamt>0?formatNum(zeitMonatAdj/gesamt,3)+" h":"–";
+    $("kpi_db").textContent=formatEuro(gewinn);
+    $("personalText").innerHTML=`Pro Gang ca. <strong>${formatNum(zeitGang,2)} h</strong> · ${personal} Kraft/Kräfte · Monat <strong>${formatNum(zeitMonatAdj,1)} h</strong>`;
+  }
+  if(gesamt>0&&netto>0){
+    const key=lastResult.name+"|"+Math.round(netto);
+    if(!window._lastHistKey||window._lastHistKey!==key){
+      window._lastHistKey=key;
+      historyLog.unshift({t:new Date().toISOString(),name:lastResult.name,qm:gesamt,netto,qmPreis:preisProQm});
+      if(historyLog.length>40)historyLog=historyLog.slice(0,40);
+      localStorage.setItem("gr_history",JSON.stringify(historyLog));
+    }
+  }
+}
+function updateDetailTable(){
+  if(!lastResult.gesamt)return;
+  const r=lastResult;
+  $("detailBody").innerHTML=`<tr><td>Reinigung</td><td>${formatNum(r.zeitMonat,1)} h</td><td>${formatEuro(r.stundensatz)}/h</td><td>${formatEuro(r.lohnkosten)}</td></tr>
+    <tr><td>Material</td><td>–</td><td>${val("materialProzent")}%</td><td>${formatEuro(r.materialkosten)}</td></tr>
+    <tr><td>Zusatz</td><td>–</td><td>–</td><td>${formatEuro(r.zusatzMonat)}</td></tr>
+    <tr><td>Gemeinkosten</td><td>–</td><td>${val("gemeinkosten")}%</td><td>${formatEuro(r.gemeinkosten)}</td></tr>
+    <tr><td>Anfahrt</td><td>–</td><td>–</td><td>${formatEuro(r.anfahrt)}</td></tr>
+    <tr><td>Gewinn</td><td>–</td><td>${val("gewinn")}%</td><td>${formatEuro(r.gewinn)}</td></tr>
+    <tr style="font-weight:700;background:#f0fdf4;"><td>Netto / Monat</td><td></td><td></td><td>${formatEuro(r.netto)}</td></tr>
+    <tr><td>MwSt.</td><td></td><td></td><td>${formatEuro(r.brutto-r.netto)}</td></tr>
+    <tr style="font-weight:700;"><td>Brutto / Monat</td><td></td><td></td><td>${formatEuro(r.brutto)}</td></tr>`;
+}
+function updateMaterial(){
+  if(!lastResult.gesamt)return;
+  const r=lastResult,g=r.gangeProMonat||1,qm=r.gesamt;
+  const rows=[
+    {n:"Allzweckreiniger",v:formatNum(qm*0.008*g,1)+" l",p:"3,80 €/l",c:qm*0.008*g*3.8},
+    {n:"Sanitärreiniger",v:formatNum(val("sanitaerEinheiten")*0.15*g,1)+" l",p:"4,50 €/l",c:val("sanitaerEinheiten")*0.15*g*4.5},
+    {n:"Glasreiniger",v:formatNum((r.fensterAnz||0)*0.05*(g>4?2:1),1)+" l",p:"3,20 €/l",c:(r.fensterAnz||0)*0.05*(g>4?2:1)*3.2},
+    {n:"Müllbeutel",v:Math.ceil(qm/80)*g+" Stk.",p:"0,12 €",c:Math.ceil(qm/80)*g*0.12},
+    {n:"Tücher/Pads",v:Math.ceil(qm/50)*g+" Stk.",p:"0,08 €",c:Math.ceil(qm/50)*g*0.08}
+  ];
+  let sum=0;
+  $("materialBody").innerHTML=rows.map(x=>{sum+=x.c;return`<tr><td>${x.n}</td><td>${x.v}</td><td>${x.p}</td><td>${formatEuro(x.c)}</td></tr>`;}).join("")+
+    `<tr style="font-weight:700;background:#f8fafc;"><td colspan="3">Summe geschätzt</td><td>${formatEuro(sum)}</td></tr>
+     <tr><td colspan="3">In Kalkulation (%-Zuschlag)</td><td>${formatEuro(r.materialkosten)}</td></tr>`;
+}
+function generateAngebot(){
+  if(!lastResult.gesamt){$("angebotPreview").innerHTML='<p style="color:var(--muted);">Bitte kalkulieren.</p>';return;}
+  const r=lastResult,firma=$("firma").value||"Firma",kunde=$("kunde").value||"Sehr geehrte Damen und Herren";
+  const angNr=$("angNr").value,gueltig=$("gueltig").value,bem=$("bemerkung").value;
+  const objName=$("objektname").value||OBJEKT_LABELS[r.objektart],heute=new Date().toLocaleDateString("de-DE");
+  const freqText=r.frequenz===0?"einmalig":`${r.frequenz}× pro Woche`;
+  $("angebotPreview").innerHTML=`
+    <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+      <div><strong style="font-size:1.05rem;">${firma}</strong><br><span style="color:#64748b;font-size:.8rem;">Gebäudereinigung</span></div>
+      <div style="text-align:right;font-size:.8rem;color:#64748b;">Nr. <strong>${angNr}</strong><br>${heute}<br>Gültig: ${gueltig||"30 Tage"}</div>
+    </div>
+    <p><strong>${kunde}</strong></p>
+    <p style="margin:12px 0;">Angebot für die <strong>${r.reinigungsart==="unterhalt"?"Unterhaltsreinigung":r.reinigungsart==="grund"?"Grundreinigung":"Bauendreinigung"}</strong>:</p>
+    <p><strong>Objekt:</strong> ${objName}<br><strong>Art:</strong> ${OBJEKT_LABELS[r.objektart]} · <strong>Fläche:</strong> ${formatNum(r.gesamt,0)} m² · <strong>Frequenz:</strong> ${freqText}</p>
+    <table>
+      <thead><tr><th>Leistung</th><th>Details</th><th style="text-align:right;">Netto</th></tr></thead>
+      <tbody>
+        <tr><td>Reinigung</td><td>${formatNum(r.gesamt,0)} m² · ${freqText}<br>ca. ${formatNum(r.zeitGang,2)} h/Einsatz</td><td style="text-align:right;">${formatEuro(r.lohnkosten+r.materialkosten+r.gemeinkosten+r.gewinn)}</td></tr>
+        ${r.zusatzMonat>0?`<tr><td>Zusatzleistungen</td><td>–</td><td style="text-align:right;">${formatEuro(r.zusatzMonat)}</td></tr>`:""}
+        ${r.anfahrt>0?`<tr><td>Anfahrt</td><td>–</td><td style="text-align:right;">${formatEuro(r.anfahrt)}</td></tr>`:""}
+        <tr class="total-row"><td colspan="2"><strong>Netto ${r.frequenz===0?"":"/ Monat"}</strong></td><td style="text-align:right;"><strong>${formatEuro(r.netto)}</strong></td></tr>
+        <tr><td colspan="2">MwSt. ${val("mwst")}%</td><td style="text-align:right;">${formatEuro(r.brutto-r.netto)}</td></tr>
+        <tr><td colspan="2"><strong>Brutto ${r.frequenz===0?"":"/ Monat"}</strong></td><td style="text-align:right;"><strong>${formatEuro(r.brutto)}</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.8rem;color:#64748b;">≈ ${formatEuro(r.preisProQm)} / m²</p>
+    <p style="font-size:.8rem;color:#64748b;">Indexierung: ${document.getElementById("indexierung")?document.getElementById("indexierung").value:"2.5"} % p.a. · Laufzeit ${document.getElementById("laufzeit")?document.getElementById("laufzeit").value:"12"} Monate
+    · Jahr 2 ca. ${formatEuro(r.netto * (1+(parseFloat(document.getElementById("indexierung")&&document.getElementById("indexierung").value)||2.5)/100))}</p>
+    
+    ${ (typeof savedObjects!=="undefined" && savedObjects.length>1) ? `
+    <p style="margin-top:14px;"><strong>Weitere kalkulierte Objekte</strong></p>
+    <table><thead><tr><th>Objekt</th><th>m²</th><th>Netto</th></tr></thead>
+    <tbody>${savedObjects.map(o=>`<tr><td>${o.name||""}</td><td>${formatNum(o.gesamt,0)}</td><td style="text-align:right">${formatEuro(o.netto)}</td></tr>`).join("")}
+    <tr class="total-row"><td colspan="2">Summe Objekte netto</td><td style="text-align:right">${formatEuro(savedObjects.reduce((s,o)=>s+(o.netto||0),0))}</td></tr>
+    </tbody></table>` : "" }
+
+    ${bem?`<p style="margin-top:12px;"><em>${bem}</em></p>`:""}
+    <p style="margin-top:18px;font-size:.86rem;">Mit freundlichen Grüßen<br><strong>${firma}</strong></p>`;
+}
+function copyAngebot(){navigator.clipboard.writeText($("angebotPreview").innerText).then(()=>toast("Kopiert"));}
+function exportPDF(){if(isDemoMode()||(!isLicensed()&&!trialOk().ok)){toast("In der Demo nicht verfügbar");return;}generateAngebot();const el=$("angebotPreview");if(window.html2pdf){html2pdf().set({margin:10,filename:($("angNr").value||"Angebot")+".pdf",html2canvas:{scale:2},jsPDF:{unit:"mm",format:"a4"}}).from(el).save();toast("PDF wird erstellt…");}else{toast("PDF-Bibliothek nicht geladen – Drucken nutzen");window.print();}}
+function mailtoOffer(){generateAngebot();const sub=encodeURIComponent("Angebot "+($("angNr").value||""));const body=encodeURIComponent($("angebotPreview").innerText.slice(0,1800));location.href=`mailto:?subject=${sub}&body=${body}`;}
+function addCurrentAsObject(){if(!lastResult.gesamt){toast("Zuerst kalkulieren");return;}const o={...lastResult,id:Date.now()};savedObjects.push(o);localStorage.setItem("gr_objects",JSON.stringify(savedObjects));toast("Objekt gespeichert");renderCompare();}
+function clearObjects(){savedObjects=[];localStorage.setItem("gr_objects","[]");renderCompare();toast("Vergleich geleert");}
+function renderCompare(){
+  const list=$("objList");
+  if(!savedObjects.length){list.innerHTML='<p style="color:var(--muted);font-size:.9rem;">Noch keine Objekte. „+ Aktuell“ nutzen.</p>';$("compareTableWrap").innerHTML="";return;}
+  list.innerHTML=savedObjects.map((o,i)=>`<div class="obj-chip"><div><div class="name">${o.name||OBJEKT_LABELS[o.objektart]}</div><div class="meta">${formatNum(o.gesamt,0)} m² · ${formatEuro(o.netto)} · ${formatEuro(o.preisProQm)}/m²</div></div><button class="btn btn-sm btn-outline" onclick="savedObjects.splice(${i},1);localStorage.setItem('gr_objects',JSON.stringify(savedObjects));renderCompare();">✕</button></div>`).join("");
+  let html='<table class="mat-table"><thead><tr><th>Objekt</th><th>m²</th><th>h/Mo</th><th>Netto</th><th>€/m²</th><th>Art</th></tr></thead><tbody>';
+  savedObjects.forEach(o=>{html+=`<tr><td>${o.name||OBJEKT_LABELS[o.objektart]}</td><td>${formatNum(o.gesamt,0)}</td><td>${formatNum(o.zeitMonat,1)}</td><td>${formatEuro(o.netto)}</td><td>${formatEuro(o.preisProQm)}</td><td>${o.reinigungsart}</td></tr>`;});
+  html+="</tbody></table>";$("compareTableWrap").innerHTML=html;
+}
+function renderStats(){
+  const n=historyLog.length,avgNet=n?historyLog.reduce((s,h)=>s+h.netto,0)/n:0,avgQm=n?historyLog.reduce((s,h)=>s+h.qmPreis,0)/n:0,totalQm=historyLog.reduce((s,h)=>s+h.qm,0);
+  $("statGrid").innerHTML=`<div class="stat-card"><div class="v">${n}</div><div class="l">Kalkulationen</div></div><div class="stat-card"><div class="v">${formatEuro(avgNet)}</div><div class="l">Ø Netto</div></div><div class="stat-card"><div class="v">${formatEuro(avgQm)}</div><div class="l">Ø €/m²</div></div><div class="stat-card"><div class="v">${formatNum(totalQm,0)}</div><div class="l">Σ m²</div></div><div class="stat-card"><div class="v">${savedObjects.length}</div><div class="l">Objekte</div></div><div class="stat-card"><div class="v">${formatEuro(lastResult.netto||0)}</div><div class="l">Aktuell</div></div>`;
+  $("histBody").innerHTML=historyLog.slice(0,15).map(h=>`<tr><td>${new Date(h.t).toLocaleString("de-DE")}</td><td>${h.name}</td><td>${formatNum(h.qm,0)}</td><td>${formatEuro(h.netto)}</td><td>${formatEuro(h.qmPreis)}</td></tr>`).join("")||'<tr><td colspan="5">Noch keine Historie</td></tr>';
+}
+function clearHistory(){historyLog=[];localStorage.setItem("gr_history","[]");renderStats();toast("Historie gelöscht");}
+function exportExcel(){
+  if(isDemoMode()){toast("Demo: Export deaktiviert");return;}
+  if(!lastResult.gesamt){toast("Zuerst kalkulieren");return;}
+  const r=lastResult;
+  const rows=[["Gebäudereinigung Kalkulation"],["Objekt",r.name],["Fläche m²",r.gesamt],["Zeit/Gang h",r.zeitGang],["Zeit/Monat h",r.zeitMonat],["Lohnkosten",r.lohnkosten],["Material",r.materialkosten],["Zusatz",r.zusatzMonat],["Gemeinkosten",r.gemeinkosten],["Anfahrt",r.anfahrt],["Gewinn",r.gewinn],["Netto",r.netto],["Brutto",r.brutto],["€/m²",r.preisProQm]];
+  const csv=rows.map(row=>row.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\\n");
+  const blob=new Blob(["\\ufeff"+csv],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=($("angNr").value||"kalkulation")+".csv";a.click();toast("CSV exportiert");
+}
+function openSettings(){$("settingsPanel").classList.add("open");}
+function closeSettings(){$("settingsPanel").classList.remove("open");}
+function applyTheme(){const c=$("brandColor").value;document.documentElement.style.setProperty("--primary",c);localStorage.setItem("gr_theme",c);}
+function applyLogo(){const url=$("logoUrl").value.trim();if(url){$("logoImg").src=url;$("logoImg").style.display="block";$("logoEmoji").style.display="none";}else{$("logoImg").style.display="none";$("logoEmoji").style.display="block";}localStorage.setItem("gr_logo",url);}
+function loadTemplate(){
+  const t=sel("templateSelect");if(!t)return;
+  const map={buero2:{objektart:"buero",frequenz:"2",gesamtflaeche:250,verschmutzung:"1.0"},praxis5:{objektart:"praxis",frequenz:"5",gesamtflaeche:120,verschmutzung:"1.25"},schule5:{objektart:"schule",frequenz:"5",gesamtflaeche:800,verschmutzung:"1.0"},bau:{objektart:"buero",reinigungsart:"bau",frequenz:"0",gesamtflaeche:200,verschmutzung:"1.5"}};
+  const m=map[t];if(!m)return;Object.entries(m).forEach(([k,v])=>{if($(k))$(k).value=v;});
+  $("detailToggle").checked=false;$("detailFlaechen").style.display="none";$("einfachFlaeche").style.display="block";berechnen();closeSettings();toast("Vorlage geladen");
+}
+function saveAsTemplate(){const name=$("tplName").value.trim();if(!name){toast("Name eingeben");return;}const data={};document.querySelectorAll("#tab-objekt input,#tab-objekt select,#tab-kosten input,#tab-kosten select").forEach(el=>{if(el.id)data[el.id]=el.type==="checkbox"?el.checked:el.value;});const tpls=JSON.parse(localStorage.getItem("gr_tpls")||"{}");tpls[name]=data;localStorage.setItem("gr_tpls",JSON.stringify(tpls));toast("Vorlage gespeichert");}
+function saveProject(){const data={};document.querySelectorAll("input,select,textarea").forEach(el=>{if(el.id)data[el.id]=el.type==="checkbox"?el.checked:el.value;});localStorage.setItem("gr_project",JSON.stringify(data));toast("Gespeichert");}
+function loadProject(){const raw=localStorage.getItem("gr_project");if(!raw){toast("Nichts gespeichert");return;}try{const data=JSON.parse(raw);Object.entries(data).forEach(([id,v])=>{const el=$(id);if(!el)return;if(el.type==="checkbox")el.checked=!!v;else el.value=v;});const d=$("detailToggle").checked;$("detailFlaechen").style.display=d?"block":"none";$("einfachFlaeche").style.display=d?"none":"block";applyTheme();applyLogo();berechnen();toast("Geladen");}catch(e){toast("Fehler");}}
+function init(){
+  const ids=["objektart","reinigungsart","frequenz","verschmutzung","moeblierung","region","gesamtflaeche","fl_buero","fl_flur","fl_sanitaer","fl_treppe","fl_kueche","fl_sonst","fl_umkleide","fl_patient","fl_halle","fl_extra","fenster","sanitaerEinheiten","stundensatz","materialProzent","gemeinkosten","gewinn","mwst","anfahrt","anfahrtKm","anfahrtSatz","leistungswertOverride","objektname","firma","kunde","angNr","gueltig","bemerkung"];
+  ids.forEach(id=>{const el=$(id);if(el){el.addEventListener("input",berechnen);el.addEventListener("change",berechnen);}});
+  $("detailToggle").addEventListener("change",function(){$("detailFlaechen").style.display=this.checked?"block":"none";$("einfachFlaeche").style.display=this.checked?"none":"block";berechnen();});
+  $("objektart").addEventListener("change",function(){const a=this.value;if(["praxis","schule","hotel","pflege","fitness"].includes(a))$("frequenz").value="5";if(["praxis","industrie"].includes(a))$("verschmutzung").value="1.25";berechnen();});
+  const d=new Date();d.setDate(d.getDate()+30);$("gueltig").value=d.toLocaleDateString("de-DE");
+  const th=localStorage.getItem("gr_theme");if(th){$("brandColor").value=th;applyTheme();}
+  const lg=localStorage.getItem("gr_logo");if(lg){$("logoUrl").value=lg;applyLogo();}
+  berechnen();
+}
+
+  // Website embed: ?embed=1
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('embed-mode');
+  }
+
+
+// PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const b = document.getElementById('btnInstall');
+  if (b) b.style.display = 'inline-flex';
+});
+function installPWA() {
+  if (!deferredPrompt) { toast('Installation über Browser-Menü möglich'); return; }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+}
+document.addEventListener("DOMContentLoaded", function() {
+  showLicenseAdmin();
+  // Demo: immer rein, aber Export gesperrt
+  if (isDemoMode()) {
+    document.body.classList.add("demo-mode");
+    init();
+    refreshLicenseBadge(); showChangelogBanner(); loadLV();
+    setTimeout(function(){ toast("Demo-Modus: max. "+TRIAL_MAX+" Kalkulationen, kein PDF/Excel"); }, 500);
+    return;
+  }
+  if (isLicensed()) {
+    init();
+    refreshLicenseBadge();
+    return;
+  }
+  const t = trialOk();
+  if (t.ok) {
+    init();
+    refreshLicenseBadge();
+    setTimeout(function(){ toast("Testversion: noch "+t.left+" Kalkulationen, "+t.daysLeft+" Tage"); }, 600);
+    return;
+  }
+  // Kein Trial mehr → Gate
+  if (!showLicenseGate()) return;
+  init();
+  refreshLicenseBadge();
+});
+
+</script>
+<script>
+
+/* ========== LIZENZ-SYSTEM ==========
+ * Domain-gebunden + einmalige Aktivierung pro Gerät
+ * Schlüssel-Format (Base64 JSON):
+ * { "d": ["example.com","www.example.com"], "n": "Firma GmbH", "exp": "2027-12-31", "uid": "LIC-XXXX", "sig": "..." }
+ * sig = einfacher Hash über payload + SECRET (Client-seitig prüfbar, Server optional)
+ */
+const APP_VERSION = "1.3.0";
+const APP_CHANGELOG = "1.3.0: Phase K–O · Stripe-Vorlage · Admin · Leistungsverzeichnis · Nachkalkulation · DATEV · Self-Test";
+const LICENSE_SECRET = "GR-PRO-2026-X9K4-SECURE"; // In Produktion serverseitig ersetzen
+const LICENSE_STORAGE = "gr_license_v1";
+const DEVICE_STORAGE = "gr_device_id";
+const USED_KEYS_STORAGE = "gr_used_licenses";
+
+function simpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function getDeviceId() {
+  let id = localStorage.getItem(DEVICE_STORAGE);
+  if (id) return id;
+  const raw = [
+    navigator.userAgent,
+    navigator.language,
+    screen.width + "x" + screen.height,
+    Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+    navigator.hardwareConcurrency || "",
+    Date.now().toString(36)
+  ].join("|");
+  id = "DEV-" + simpleHash(raw + Math.random().toString(36));
+  localStorage.setItem(DEVICE_STORAGE, id);
+  return id;
+}
+
+function getCurrentDomain() {
+  try {
+    if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+      return "localhost";
+    }
+    return location.hostname.replace(/^www\./, "");
+  } catch (e) {
+    return "localhost";
+  }
+}
+
+function parseLicenseKey(key) {
+  try {
+    const cleaned = key.trim().replace(/\s+/g, "");
+    const json = decodeURIComponent(escape(atob(cleaned)));
+    return JSON.parse(json);
+  } catch (e) {
+    try {
+      return JSON.parse(atob(key.trim()));
+    } catch (e2) {
+      return null;
+    }
+  }
+}
+
+function verifyLicensePayload(lic) {
+  if (!lic || !lic.uid || !lic.d || !Array.isArray(lic.d)) return { ok: false, msg: "Ungültiger Schlüssel" };
+  if (lic.exp) {
+    const exp = new Date(lic.exp);
+    if (isNaN(exp.getTime()) || exp < new Date()) return { ok: false, msg: "Lizenz abgelaufen" };
+  }
+  const base = [lic.uid, (lic.d || []).join(","), lic.n || "", lic.exp || "", lic.maxDevices || 1].join("|");
+  const expected = simpleHash(base + "|" + LICENSE_SECRET);
+  if (lic.sig && lic.sig !== expected) return { ok: false, msg: "Signatur ungültig" };
+  return { ok: true };
+}
+
+function domainAllowed(lic) {
+  const host = getCurrentDomain();
+  if (host === "localhost") return true; // Dev / Desktop-App
+  const allowed = (lic.d || []).map(x => x.replace(/^www\./, "").toLowerCase());
+  if (allowed.includes("*")) return true;
+  return allowed.some(d => host === d || host.endsWith("." + d));
+}
+
+function getUsedMap() {
+  try { return JSON.parse(localStorage.getItem(USED_KEYS_STORAGE) || "{}"); } catch { return {}; }
+}
+
+function markKeyUsed(uid, deviceId) {
+  const map = getUsedMap();
+  if (!map[uid]) map[uid] = [];
+  if (!map[uid].includes(deviceId)) map[uid].push(deviceId);
+  localStorage.setItem(USED_KEYS_STORAGE, JSON.stringify(map));
+}
+
+function canActivate(uid, deviceId, maxDevices) {
+  const map = getUsedMap();
+  const used = map[uid] || [];
+  if (used.includes(deviceId)) return { ok: true, already: true };
+  if (used.length >= (maxDevices || 1)) return { ok: false, msg: "Dieser Lizenzschlüssel wurde bereits aktiviert (Limit erreicht)." };
+  return { ok: true, already: false };
+}
+
+function getStoredLicense() {
+  try { return JSON.parse(localStorage.getItem(LICENSE_STORAGE) || "null"); } catch { return null; }
+}
+
+function isLicensed() {
+  const stored = getStoredLicense();
+  if (!stored || !stored.lic || !stored.deviceId) return false;
+  if (stored.deviceId !== getDeviceId()) return false;
+  const v = verifyLicensePayload(stored.lic);
+  if (!v.ok) return false;
+  if (!domainAllowed(stored.lic)) return false;
+  return true;
+}
+
+function activateLicense(key) {
+  const lic = parseLicenseKey(key);
+  if (!lic) return { ok: false, msg: "Schlüssel konnte nicht gelesen werden." };
+  if (isRevoked(lic.uid)) return { ok: false, msg: "Diese Lizenz wurde gesperrt." };
+  const v = verifyLicensePayload(lic);
+  if (!v.ok) return v;
+  if (!domainAllowed(lic)) {
+    return { ok: false, msg: "Lizenz gilt nicht für diese Domain (" + getCurrentDomain() + "). Erlaubt: " + (lic.d || []).join(", ") };
+  }
+  const deviceId = getDeviceId();
+  const maxD = lic.maxDevices || 1;
+  const act = canActivate(lic.uid, deviceId, maxD);
+  if (!act.ok) return act;
+  markKeyUsed(lic.uid, deviceId);
+  localStorage.setItem(LICENSE_STORAGE, JSON.stringify({
+    lic,
+    deviceId,
+    activatedAt: new Date().toISOString(),
+    keyHash: simpleHash(key)
+  }));
+  return { ok: true, msg: act.already ? "Lizenz bereits auf diesem Gerät aktiv." : "Lizenz erfolgreich aktiviert." };
+}
+
+function clearLicense() {
+  localStorage.removeItem(LICENSE_STORAGE);
+}
+
+/** Schlüssel erzeugen (nur für dich / Admin) */
+function generateLicenseKey({ domains, name, exp, uid, maxDevices }) {
+  const lic = {
+    d: domains || ["localhost"],
+    n: name || "",
+    exp: exp || "2027-12-31",
+    uid: uid || ("LIC-" + simpleHash(String(Date.now())).slice(0, 8).toUpperCase()),
+    maxDevices: maxDevices || 1
+  };
+  const base = [lic.uid, lic.d.join(","), lic.n, lic.exp, lic.maxDevices].join("|");
+  lic.sig = simpleHash(base + "|" + LICENSE_SECRET);
+  return btoa(unescape(encodeURIComponent(JSON.stringify(lic))));
+}
+
+
+/* --- Trial, Demo, Revoke, Online-Stub (Phase A–E) --- */
+const TRIAL_MAX = 3;
+const TRIAL_DAYS = 7;
+const TRIAL_STORAGE = "gr_trial_v1";
+const REVOKE_STORAGE = "gr_revoked_local";
+const ONLINE_LICENSE_URL = localStorage.getItem("gr_license_api") || ""; // z.B. "http://127.0.0.1:8787/activate"
+
+function isDemoMode(){
+  return new URLSearchParams(location.search).get("demo") === "1";
+}
+function getTrial(){
+  try { return JSON.parse(localStorage.getItem(TRIAL_STORAGE)||"null"); } catch { return null; }
+}
+function ensureTrial(){
+  let t = getTrial();
+  if(!t){
+    t = { started: new Date().toISOString(), used: 0 };
+    localStorage.setItem(TRIAL_STORAGE, JSON.stringify(t));
+  }
+  return t;
+}
+function trialOk(){
+  const t = ensureTrial();
+  const days = (Date.now() - new Date(t.started).getTime()) / 86400000;
+  if(days > TRIAL_DAYS) return { ok:false, msg:"Testzeitraum (7 Tage) abgelaufen." };
+  if(t.used >= TRIAL_MAX) return { ok:false, msg:"Demo-Limit: "+TRIAL_MAX+" Kalkulationen erreicht." };
+  return { ok:true, left: TRIAL_MAX - t.used, daysLeft: Math.max(0, Math.ceil(TRIAL_DAYS - days)) };
+}
+function bumpTrial(){
+  const t = ensureTrial();
+  t.used = (t.used||0) + 1;
+  localStorage.setItem(TRIAL_STORAGE, JSON.stringify(t));
+}
+function getRevokedLocal(){
+  try { return JSON.parse(localStorage.getItem(REVOKE_STORAGE)||"[]"); } catch { return []; }
+}
+function isRevoked(uid){
+  return getRevokedLocal().includes(uid);
+}
+async function onlineActivate(key, lic, deviceId){
+  const api = (localStorage.getItem("gr_license_api") || ONLINE_LICENSE_URL || "").trim();
+  if(!api) return { ok:true, offline:true };
+  try{
+    const res = await fetch(api, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ key, uid: lic.uid, deviceId, domain: getCurrentDomain(), maxDevices: lic.maxDevices||1 })
+    });
+    if(!res.ok) return { ok:false, msg:"Online-Aktivierung abgelehnt ("+res.status+")" };
+    const data = await res.json().catch(()=>({}));
+    if(data.revoked) return { ok:false, msg:"Lizenz gesperrt." };
+    return { ok: true, data };
+  }catch(e){
+    return { ok:true, offline:true }; // Fallback offline
+  }
+}
+function licenseInfoHTML(){
+  if(isDemoMode()) return '<span class="badge" style="background:#fef3c7;color:#92400e">DEMO</span>';
+  if(isLicensed()){
+    const s = getStoredLicense();
+    const n = (s.lic && s.lic.n) ? s.lic.n : "lizenziert";
+    const exp = (s.lic && s.lic.exp) ? s.lic.exp : "";
+    return '<span class="badge" style="background:#dcfce7;color:#166534" title="bis '+exp+'">✓ '+n+'</span>';
+  }
+  const t = trialOk();
+  if(t.ok) return '<span class="badge" style="background:#e0e7ff;color:#3730a3">Trial '+t.left+' übrig</span>';
+  return '<span class="badge" style="background:#fee2e2;color:#991b1b">Keine Lizenz</span>';
+}
+function refreshLicenseBadge(){
+  const el = document.getElementById("licBadge");
+  if(el) el.innerHTML = licenseInfoHTML();
+}
+
+function showLicenseGate() {
+  if (isLicensed()) return true;
+  const overlay = document.createElement("div");
+  overlay.id = "licenseGate";
+  overlay.innerHTML = `
+    <div style="position:fixed;inset:0;background:rgba(15,23,42,.92);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif;">
+      <div style="background:#fff;border-radius:16px;max-width:420px;width:100%;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.4);">
+        <div style="font-size:2rem;text-align:center;margin-bottom:8px;">🔐</div>
+        <h2 style="margin:0 0 6px;text-align:center;font-size:1.2rem;">Lizenz aktivieren</h2>
+        <p style="margin:0 0 16px;text-align:center;color:#64748b;font-size:.9rem;">
+          Diese Software ist domain-gebunden und pro Lizenz nur einmal (bzw. begrenzt) aktivierbar.
+        </p>
+        <label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:4px;">Lizenzschlüssel</label>
+        <textarea id="licKeyInput" rows="3" placeholder="Lizenzschlüssel einfügen…" style="width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;font-size:.85rem;font-family:monospace;box-sizing:border-box;"></textarea>
+        <p id="licError" style="color:#dc2626;font-size:.82rem;min-height:1.2em;margin:8px 0;"></p>
+        <button id="licActivateBtn" style="width:100%;padding:12px;background:#0d6efd;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem;">Aktivieren</button>
+        <p style="margin:14px 0 0;font-size:.75rem;color:#94a3b8;text-align:center;">
+          Gerät: <span id="licDeviceShow"></span><br>Domain: <span id="licDomainShow"></span>
+        </p>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.getElementById("licDeviceShow").textContent = getDeviceId().slice(0, 16) + "…";
+  document.getElementById("licDomainShow").textContent = getCurrentDomain();
+  document.getElementById("licActivateBtn").onclick = () => {
+    const key = document.getElementById("licKeyInput").value;
+    const res = activateLicense(key);
+    if (res.ok) {
+      overlay.remove();
+      location.reload();
+    } else {
+      document.getElementById("licError").textContent = res.msg || "Aktivierung fehlgeschlagen";
+    }
+  };
+  return false;
+}
+
+// Admin: ?admin=1 zeigt Schlüssel-Generator (geschützt mit PIN)
+
+
+/* ===== Phase N/O ===== */
+let lvRows = [];
+function addLVRow(data){
+  lvRows.push(data || {pos: String(lvRows.length+1).padStart(2,"0"), name:"", qty:1, unit:"pauschal", price:0});
+  renderLV();
+}
+function removeLVRow(i){ lvRows.splice(i,1); renderLV(); }
+function renderLV(){
+  const tb = document.getElementById("lvBody");
+  if(!tb) return;
+  let sum = 0;
+  tb.innerHTML = lvRows.map((r,i)=>{
+    const g = (parseFloat(r.qty)||0)*(parseFloat(r.price)||0); sum += g;
+    return `<tr>
+      <td><input value="${r.pos}" style="width:48px" onchange="lvRows[${i}].pos=this.value"/></td>
+      <td><input value="${r.name}" style="width:100%" onchange="lvRows[${i}].name=this.value"/></td>
+      <td><input type="number" value="${r.qty}" style="width:70px" onchange="lvRows[${i}].qty=parseFloat(this.value)||0;renderLV()"/></td>
+      <td><input value="${r.unit}" style="width:70px" onchange="lvRows[${i}].unit=this.value"/></td>
+      <td><input type="number" value="${r.price}" style="width:80px" step="0.01" onchange="lvRows[${i}].price=parseFloat(this.value)||0;renderLV()"/></td>
+      <td>${typeof formatEuro==="function"?formatEuro(g):g.toFixed(2)}</td>
+      <td><button class="btn btn-sm btn-outline" onclick="removeLVRow(${i})">✕</button></td>
+    </tr>`;
+  }).join("") || "<tr><td colspan=7>Keine Positionen – „+ Position“</td></tr>";
+  const s = document.getElementById("lvSum");
+  if(s) s.textContent = typeof formatEuro==="function"?formatEuro(sum):sum.toFixed(2);
+  try{ localStorage.setItem("gr_lv", JSON.stringify(lvRows)); }catch(e){}
+}
+function lvToOffer(){
+  const sum = lvRows.reduce((a,r)=>a+(parseFloat(r.qty)||0)*(parseFloat(r.price)||0),0);
+  const el = document.getElementById("zl_sonder");
+  const pr = document.getElementById("zl_sonder_preis");
+  if(el) el.checked = true;
+  if(pr) pr.value = Math.round(sum*100)/100;
+  if(typeof berechnen==="function") berechnen();
+  toast("LV-Summe als Sonstige Leistung: "+(typeof formatEuro==="function"?formatEuro(sum):sum));
+  switchTab("angebot");
+}
+function calcNach(){
+  if(!lastResult || !lastResult.gesamt) return;
+  const r = lastResult;
+  const istH = parseFloat(document.getElementById("istStunden").value)||0;
+  const istM = parseFloat(document.getElementById("istMaterial").value)||0;
+  const istS = parseFloat(document.getElementById("istSonst").value)||0;
+  const istE = parseFloat(document.getElementById("istErloes").value)||0;
+  const sollH = r.zeitMonat||0;
+  const sollM = r.materialkosten||0;
+  const sollLohn = r.lohnkosten||0;
+  const sollNetto = r.netto||0;
+  const istKosten = istH*(r.stundensatz||33) + istM + istS;
+  const sollDB = sollNetto - sollLohn - sollM;
+  const istDB = istE - istKosten;
+  const row = (l,a,b)=>{
+    const d = b-a;
+    const col = d<0 ? "#dc2626" : "#16a34a";
+    return `<tr><td>${l}</td><td>${formatEuro(a)}</td><td>${formatEuro(b)}</td><td style="color:${col}">${formatEuro(d)}</td></tr>`;
+  };
+  document.getElementById("nachBody").innerHTML =
+    `<tr><td>Stunden</td><td>${formatNum(sollH,1)} h</td><td>${formatNum(istH,1)} h</td><td>${formatNum(istH-sollH,1)} h</td></tr>`+
+    row("Lohn (kalk.)", sollLohn, istH*(r.stundensatz||33))+
+    row("Material", sollM, istM)+
+    row("Erlös netto", sollNetto, istE||sollNetto)+
+    row("Deckungsbeitrag", sollDB, istDB);
+}
+function exportDATEV(){
+  if(isDemoMode && isDemoMode()){ toast("Demo: Export deaktiviert"); return; }
+  if(!lastResult || !lastResult.gesamt){ toast("Zuerst kalkulieren"); return; }
+  const r = lastResult;
+  const mwst = (r.brutto||0)-(r.netto||0);
+  // Simple DATEV-like Buchungsvorschlag CSV (Buchungsstapel-ähnlich)
+  const lines = [
+    "Umsatz (ohne Soll/Haben-Kz);Soll/Haben-Kz;WKZ Umsatz;Kurs;Basisumsatz;WKZ Basisumsatz;Konto;Gegenkonto;BU-Schlüssel;Belegdatum;Belegfeld 1;Belegfeld 2;Skonto;Buchungstext",
+    `${(r.netto||0).toFixed(2).replace(".",",")};S;EUR;;;;8400;1200;;${new Date().toLocaleDateString("de-DE").replace(/\./g,"").slice(0,4)};${($("angNr")&&$("angNr").value)||"A001"};;0;Reinigung ${r.name||""}`,
+    `${mwst.toFixed(2).replace(".",",")};S;EUR;;;;1776;1200;;${new Date().toLocaleDateString("de-DE").replace(/\./g,"").slice(0,4)};${($("angNr")&&$("angNr").value)||"A001"};;0;MwSt 19%`
+  ];
+  const blob = new Blob(["\ufeff"+lines.join("\n")], {type:"text/csv;charset=utf-8;"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "DATEV-Buchungsvorschlag.csv";
+  a.click();
+  toast("DATEV-CSV exportiert (Vorschlag – prüfen!)");
+}
+function showChangelogBanner(){
+  const seen = localStorage.getItem("gr_seen_version");
+  if(seen === APP_VERSION) return;
+  const bar = document.createElement("div");
+  bar.id = "updBar";
+  bar.style.cssText = "position:fixed;top:0;left:0;right:0;background:#0d6efd;color:#fff;padding:8px 12px;font-size:13px;z-index:10001;display:flex;justify-content:space-between;gap:8px;align-items:center";
+  bar.innerHTML = `<span><strong>Update ${APP_VERSION}</strong> – ${APP_CHANGELOG}</span><button style="background:#fff;color:#0d6efd;border:none;border-radius:6px;padding:4px 10px;font-weight:600;cursor:pointer" onclick="localStorage.setItem('gr_seen_version',APP_VERSION);this.parentNode.remove()">OK</button>`;
+  document.body.appendChild(bar);
+}
+function loadLV(){
+  try{ lvRows = JSON.parse(localStorage.getItem("gr_lv")||"[]"); }catch(e){ lvRows=[]; }
+  if(!lvRows.length){ /* empty ok */ }
+  renderLV();
+}
+
+function backupData(){
+  const payload = {
+    version: APP_VERSION,
+    exported: new Date().toISOString(),
+    localStorage: {}
+  };
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k && k.startsWith("gr_")) payload.localStorage[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gr-kalkulator-backup-"+new Date().toISOString().slice(0,10)+".json";
+  a.click();
+  toast("Backup erstellt");
+}
+function restoreData(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    try{
+      const data = JSON.parse(reader.result);
+      const ls = data.localStorage || data;
+      Object.keys(ls).forEach(k=>{ if(k.startsWith("gr_")) localStorage.setItem(k, typeof ls[k]==="string"?ls[k]:JSON.stringify(ls[k])); });
+      toast("Backup wiederhergestellt – lade neu");
+      setTimeout(()=>location.reload(), 800);
+    }catch(e){ toast("Ungültige Backup-Datei"); }
+  };
+  reader.readAsText(f);
+}
+function importRoomsCSV(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    const text = reader.result.replace(/^\uFEFF/,"");
+    const lines = text.split(/\r?\n/).filter(l=>l.trim());
+    if(lines.length < 2){ toast("CSV leer"); return; }
+    const sep = lines[0].includes(";") ? ";" : ",";
+    const header = lines[0].split(sep).map(h=>h.trim().toLowerCase().replace(/"/g,""));
+    const idxTyp = header.findIndex(h=>/typ|art|raum/.test(h));
+    const idxQm = header.findIndex(h=>/m2|m²|qm|flaeche|fläche|area/.test(h));
+    const map = {buero:0,flur:0,sanitaer:0,treppe:0,kueche:0,sonst:0,umkleide:0,patient:0,halle:0,extra:0};
+    const alias = {
+      buero:["büro","buero","office","raum","zimmer"],
+      flur:["flur","korridor","gang"],
+      sanitaer:["sanitär","sanitaer","wc","bad","toilette"],
+      treppe:["treppe","treppenhaus","stiege"],
+      kueche:["küche","kueche","kantine","teeküche"],
+      halle:["halle","lagerhalle","open space","openspace"],
+      patient:["patient","pflege"],
+      umkleide:["umkleide","dusche"],
+      sonst:["sonst","technik","lager"]
+    };
+    for(let i=1;i<lines.length;i++){
+      const cols = lines[i].split(sep).map(c=>c.trim().replace(/^"|"$/g,""));
+      const typRaw = (cols[idxTyp>=0?idxTyp:0]||"").toLowerCase();
+      const qm = parseFloat((cols[idxQm>=0?idxQm:1]||"0").replace(",","."))||0;
+      if(qm<=0) continue;
+      let key = "extra";
+      for(const [k,words] of Object.entries(alias)){
+        if(words.some(w=>typRaw.includes(w)) || typRaw===k){ key=k; break; }
+      }
+      map[key] += qm;
+    }
+    const det = document.getElementById("detailToggle");
+    if(det){ det.checked = true; det.dispatchEvent(new Event("change")); }
+    const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.value = Math.round(v*10)/10; };
+    set("fl_buero", map.buero); set("fl_flur", map.flur); set("fl_sanitaer", map.sanitaer);
+    set("fl_treppe", map.treppe); set("fl_kueche", map.kueche); set("fl_sonst", map.sonst);
+    set("fl_umkleide", map.umkleide); set("fl_patient", map.patient); set("fl_halle", map.halle); set("fl_extra", map.extra);
+    const sum = Object.values(map).reduce((a,b)=>a+b,0);
+    set("gesamtflaeche", sum);
+    if(typeof berechnen==="function") berechnen();
+    toast("Raumbuch importiert: "+Math.round(sum)+" m²");
+  };
+  reader.readAsText(f);
+}
+function runSelfTests(){
+  const results = [];
+  const assert = (name, cond) => results.push({name, ok:!!cond});
+  assert("Hash stabil", simpleHash("test")==simpleHash("test"));
+  assert("DeviceId", !!getDeviceId());
+  const k = generateLicenseKey({domains:["localhost"], name:"T", exp:"2027-12-31", maxDevices:1});
+  const lic = parseLicenseKey(k);
+  assert("Key parse", !!(lic && lic.uid));
+  assert("Key verify", verifyLicensePayload(lic).ok);
+  assert("Version", typeof APP_VERSION==="string");
+  assert("LV functions", typeof addLVRow==="function");
+  assert("DATEV", typeof exportDATEV==="function");
+  assert("Nachkalk", typeof calcNach==="function");
+  const failed = results.filter(r=>!r.ok);
+  console.table(results);
+  toast(failed.length ? ("Tests fehlgeschlagen: "+failed.length) : ("Self-Test OK ("+results.length+")"));
+  return results;
+}
+function showAbout(){
+  alert("Gebäudereinigung Pro-Kalkulator\\nVersion "+APP_VERSION+"\\n\\n"+APP_CHANGELOG);
+}
+function setLicenseApi(){
+  const u = prompt("Online-Lizenz API URL (leer = aus)", localStorage.getItem("gr_license_api")||"http://127.0.0.1:8787/activate");
+  if(u===null) return;
+  localStorage.setItem("gr_license_api", u.trim());
+  toast(u.trim() ? "API gesetzt" : "API deaktiviert");
+}
+
+function showLicenseAdmin() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("admin") !== "1") return;
+  const pin = prompt("Admin-PIN:");
+  if (pin !== "GR2026") { alert("Falsch"); return; }
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;background:#0f172a;color:#fff;padding:16px;border-radius:12px;z-index:100000;font-family:system-ui;font-size:13px;";
+  box.innerHTML = `
+    <strong>Lizenz-Generator</strong>
+    <div style="margin-top:8px;">
+      <input id="genDomains" placeholder="domains kommagetrennt" value="localhost,meine-firma.de" style="width:100%;margin:4px 0;padding:6px;border-radius:6px;border:none;box-sizing:border-box;" />
+      <input id="genName" placeholder="Kundenname" style="width:100%;margin:4px 0;padding:6px;border-radius:6px;border:none;box-sizing:border-box;" />
+      <input id="genExp" type="date" value="2027-12-31" style="width:100%;margin:4px 0;padding:6px;border-radius:6px;border:none;box-sizing:border-box;" />
+      <input id="genMax" type="number" min="1" value="1" title="Max. Geräte" style="width:100%;margin:4px 0;padding:6px;border-radius:6px;border:none;box-sizing:border-box;" />
+      <button id="genBtn" style="margin-top:6px;padding:8px 12px;border:none;border-radius:6px;background:#22c55e;color:#fff;font-weight:600;cursor:pointer;">Schlüssel erzeugen</button>
+      <textarea id="genOut" rows="4" style="width:100%;margin-top:8px;font-family:monospace;font-size:11px;box-sizing:border-box;"></textarea>
+    </div>`;
+  document.body.appendChild(box);
+  document.getElementById("genBtn").onclick = () => {
+    const domains = document.getElementById("genDomains").value.split(",").map(s => s.trim()).filter(Boolean);
+    const key = generateLicenseKey({
+      domains,
+      name: document.getElementById("genName").value,
+      exp: document.getElementById("genExp").value,
+      maxDevices: parseInt(document.getElementById("genMax").value, 10) || 1
+    });
+    document.getElementById("genOut").value = key;
+  };
+}
+
+</script>
+</body>
+</html>

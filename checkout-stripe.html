@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Stripe Checkout · GR-Kalkulator</title>
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+body{font-family:system-ui;background:#f1f5f9;margin:0;color:#0f172a}
+.wrap{max-width:480px;margin:40px auto;padding:0 16px}
+.card{background:#fff;border-radius:14px;padding:24px;border:1px solid #e2e8f0;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+h1{font-size:1.2rem;margin:0 0 8px}label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;box-sizing:border-box}
+button{width:100%;margin-top:16px;padding:12px;background:#635bff;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+.hint{font-size:.78rem;color:#64748b;margin-top:10px}
+.warn{background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:8px;font-size:.82rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+<h1>Lizenz kaufen (Stripe)</h1>
+<div class="warn">Vorlage: Publishable Key eintragen. Echte Zahlung braucht Server-Webhook (siehe stripe-setup.txt).</div>
+<label>Tarif</label>
+<select id="plan">
+  <option value="starter">Starter – 149 € / Jahr</option>
+  <option value="business">Business – 299 € / Jahr</option>
+  <option value="agency">Agentur – 599 € / Jahr</option>
+</select>
+<label>Firmenname</label><input id="name" placeholder="Muster Reinigung GmbH"/>
+<label>E-Mail</label><input id="email" type="email" placeholder="kunde@firma.de"/>
+<label>Domain(s)</label><input id="domains" placeholder="meine-firma.de"/>
+<button id="pay">Weiter zu Stripe</button>
+<p class="hint">Ersetze STRIPE_PK und die Price-IDs. Ohne Backend öffnet sich nur der Hinweis.</p>
+</div></div>
+<script>
+// TODO: Ihre Stripe Publishable Key
+const STRIPE_PK = "pk_test_ERSETZEN";
+// TODO: Price IDs aus Stripe Dashboard
+const PRICES = { starter: "price_STARTER", business: "price_BUSINESS", agency: "price_AGENCY" };
+// TODO: Backend-Endpoint der eine Checkout Session erzeugt
+const SESSION_API = "/api/create-checkout-session";
+
+document.getElementById("pay").onclick = async () => {
+  const plan = document.getElementById("plan").value;
+  const payload = {
+    plan,
+    priceId: PRICES[plan],
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    domains: document.getElementById("domains").value
+  };
+  if (!STRIPE_PK || STRIPE_PK.includes("ERSETZEN")) {
+    alert("Stripe noch nicht konfiguriert.\\n\\n1) STRIPE_PK eintragen\\n2) Server-Endpoint für Checkout Session\\n3) Webhook für Key-Versand\\n\\nSiehe stripe-setup.txt\\n\\nZwischenlösung: checkout.html (Simulation)");
+    location.href = "checkout.html";
+    return;
+  }
+  try {
+    const stripe = Stripe(STRIPE_PK);
+    const res = await fetch(SESSION_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.id) await stripe.redirectToCheckout({ sessionId: data.id });
+    else alert(data.error || "Session fehlgeschlagen");
+  } catch (e) {
+    alert("Checkout nicht erreichbar. Backend prüfen.");
+  }
+};
+</script>
+</body>
+</html>
