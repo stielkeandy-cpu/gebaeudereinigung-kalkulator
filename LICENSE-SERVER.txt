@@ -1,0 +1,9 @@
+Online-Lizenz-Server (Phase 3)
+==============================
+GitHub Pages = nur statisch.
+license-server.py auf VPS starten.
+
+  GR_ADMIN_SECRET=geheim python3 license-server.py
+
+App ⚙️ → Lizenz-API: https://vps/activate
+Keys-Domain: stielkeandy-cpu.github.io (+ localhost)

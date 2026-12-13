@@ -1,6 +1,6 @@
 {
-  "name": "Gebäudereinigung Pro-Kalkulator",
-  "short_name": "GR-Kalkulator",
+  "name": "ReinigungsKalk",
+  "short_name": "ReinigungsKalk",
   "description": "Angebotskalkulation, Stunden, Material und Vollkosten für die Gebäudereinigung",
   "start_url": "./gebaeudereinigung-kalkulator.html",
   "display": "standalone",
@@ -9,6 +9,7 @@
   "orientation": "any",
   "lang": "de",
   "icons": [
+    {"src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%230d6efd'/%3E%3Ctext x='64' y='84' text-anchor='middle' font-size='64'%3E🧹%3C/text%3E%3C/svg%3E",
       "sizes": "any",

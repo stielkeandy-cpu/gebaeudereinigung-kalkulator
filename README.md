@@ -1,30 +1,12 @@
-# Gebäudereinigung Pro-Kalkulator
+# ReinigungsKalk v1.4.3
+
+© 2026 Reinigungs-Express-Mitteldeutschland. Software „ReinigungsKalk“ – alle Rechte vorbehalten.
 
 **Reinigungs-Express-Mitteldeutschland**  
-Naundorfer Weg 4, 06198 Salzatal
+Naundorfer Weg 4 · 06198 Salzatal  
+Tel. 0174 2988851
 
-Online-Kalkulator für Angebot, Stunden, Material und Vollkosten.
+Siehe `copyright.html`, `LICENSE.txt` und `agb.html`.
 
-## GitHub Pages
-
-Settings → Pages → Branch `main` → Folder `/ (root)`
-
-Nach dem Aktivieren erreichbar unter:
-`https://stielkeandy-cpu.github.io/gebaeudereinigung-kalkulator/`
-
-## Wichtige URLs
-
-| Seite | Datei |
-|-------|--------|
-| Start | index.html |
-| Kalkulator | gebaeudereinigung-kalkulator.html |
-| Impressum | impressum.html |
-| Demo | gebaeudereinigung-kalkulator.html?demo=1 |
-
-## Hinweis Server
-
-GitHub Pages hostet **statische** Dateien. Der optionale `license-server.py` braucht einen eigenen VPS/Cloud-Host (Python). Für den Start reicht die lokale Lizenz / Trial.
-
-## Kontakt
-
-info@reinigungs-express-mitteldeutschland.de
+## Live
+https://stielkeandy-cpu.github.io/gebaeudereinigung-kalkulator/

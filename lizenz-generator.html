@@ -43,7 +43,7 @@ textarea.key{font-family:ui-monospace,monospace;font-size:11px;min-height:90px}
     <div class="card">
       <h2>Neuen Schlüssel erzeugen</h2>
       <label>Domains (kommagetrennt)</label>
-      <input id="domains" value="localhost,meine-firma.de" />
+      <input id="domains" value="localhost,stielkeandy-cpu.github.io" />
       <div class="hint">Desktop: localhost · Website: echte Domain ohne https://</div>
       <label>Kundenname</label>
       <input id="name" placeholder="Muster Reinigung GmbH" />
@@ -154,7 +154,7 @@ function exportCSV(){
 }
 function exportJSON(){const blob=new Blob([JSON.stringify({sold:getSold(),revoked:getRevoked()},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="lizenzen.json";a.click();}
 function updateMail(key,lic){
-  document.getElementById("mailTpl").value=`Betreff: Ihr Lizenzschlüssel – Gebäudereinigung Pro-Kalkulator
+  document.getElementById("mailTpl").value=`Betreff: Ihr Lizenzschlüssel – ReinigungsKalk
 
 Guten Tag ${lic.n||""},
 

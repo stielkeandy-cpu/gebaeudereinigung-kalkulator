@@ -1,13 +1,25 @@
 <!DOCTYPE html>
+<!-- © 2026 Reinigungs-Express-Mitteldeutschland. Software „ReinigungsKalk“ – alle Rechte vorbehalten. -->
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
+<meta name="copyright" content="Reinigungs-Express-Mitteldeutschland"/>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Gebäudereinigung Pro-Kalkulator – Preise & Demo</title>
+<title>ReinigungsKalk – Preise & Demo</title>
+<link rel="icon" href="logo.png" type="image/png"/>
 <style>
 :root{--p:#0d6efd;--dark:#0f172a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,sans-serif;color:var(--dark);line-height:1.55;background:#f8fafc}
+
+.brand-logo{height:48px;width:auto;vertical-align:middle;display:inline-block}
+.hero .brand-logo{height:88px;margin-bottom:12px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.header-brand{display:flex;align-items:center;gap:10px}
+.header-brand img{height:40px;width:auto;border-radius:8px}
+.header-brand .titles{display:flex;flex-direction:column;gap:0}
+.header-brand .titles strong{font-size:1.05rem;line-height:1.2}
+.header-brand .titles span{font-size:.75rem;opacity:.85;font-weight:500}
+
 .hero{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;padding:48px 20px;text-align:center}
 .hero h1{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:10px}
 .hero p{opacity:.85;max-width:560px;margin:0 auto 20px}
@@ -33,7 +45,8 @@ footer{text-align:center;padding:24px;color:#64748b;font-size:.85rem}
 </head>
 <body>
 <section class="hero">
-  <h1>Gebäudereinigung Pro-Kalkulator</h1>
+  <img src="logo.png" alt="ReinigungsKalk" class="brand-logo"/>
+  <h1>ReinigungsKalk</h1>
   <p style="opacity:.9;font-size:.95rem">Reinigungs-Express-Mitteldeutschland</p>
   <p>Angebote in Minuten kalkulieren – Stunden, Personal, Material, Vollkosten inkl. Gewinn. Domain-gebundene Lizenz, einmalige Aktivierung.</p>
   <a class="btn btn-p" href="gebaeudereinigung-kalkulator.html?demo=1">Kostenlose Demo</a>
@@ -89,8 +102,9 @@ footer{text-align:center;padding:24px;color:#64748b;font-size:.85rem}
   </div>
 </div>
 <p style="text-align:center;margin:24px"><a href="checkout-stripe.html">Bestellen</a> ·
-        <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> ·
+        <a href="impressum.html">Impressum</a> ·
+  <a href="copyright.html">Copyright</a> · <a href="agb.html">AGB</a> ·
         <a href="datenschutz.html">Datenschutz</a> · <a href="partner-dashboard.html">Partner</a></p>
-<footer>© 2026 Reinigungs-Express-Mitteldeutschland · Naundorfer Weg 4, 06198 Salzatal · v1.3.0</footer>
+<footer style="text-align:center;padding:24px;color:#64748b;font-size:.85rem">© 2026 Reinigungs-Express-Mitteldeutschland. Software „ReinigungsKalk“ – alle Rechte vorbehalten.<br>Naundorfer Weg 4, 06198 Salzatal · Tel. 0174 2988851</footer>
 </body>
 </html>

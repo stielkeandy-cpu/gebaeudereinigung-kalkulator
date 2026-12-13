@@ -1,9 +1,11 @@
 <!DOCTYPE html>
+<!-- © 2026 Reinigungs-Express-Mitteldeutschland. Software „ReinigungsKalk“ – alle Rechte vorbehalten. -->
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Gebäudereinigung Pro-Kalkulator 2026</title>
+  <title>ReinigungsKalk 2026</title>
+<link rel="icon" href="logo.png" type="image/png"/>
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0d6efd" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -117,15 +119,24 @@
     }
 
     @media print { .app-header, .tabs, .no-print, .settings-panel { display: none !important; } .result-panel { position: static; } body { background: #fff; } }
-  </style>
+  
+.brand-logo{height:48px;width:auto;vertical-align:middle;display:inline-block}
+.hero .brand-logo{height:88px;margin-bottom:12px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.header-brand{display:flex;align-items:center;gap:10px}
+.header-brand img{height:40px;width:auto;border-radius:8px}
+.header-brand .titles{display:flex;flex-direction:column;gap:0}
+.header-brand .titles strong{font-size:1.05rem;line-height:1.2}
+.header-brand .titles span{font-size:.75rem;opacity:.85;font-weight:500}
+
+</style>
 </head>
 <body>
 <header class="app-header">
   <div class="brand">
     <div class="logo-box" id="logoBox"><span id="logoEmoji">🧹</span><img id="logoImg" style="display:none" alt="Logo" /></div>
     <div>
-      <h1>Gebäudereinigung Pro-Kalkulator</h1>
-      <div class="sub">v<span id="appVersion">1.3.0</span> · Angebot · Lizenz · 2026</div>
+      <h1>ReinigungsKalk</h1>
+      <div class="sub">v<span id="appVersion">1.4.3</span> · Angebot · Lizenz · 2026</div>
     </div>
   </div>
   <div class="header-actions">
@@ -898,8 +909,8 @@ document.addEventListener("DOMContentLoaded", function() {
  * { "d": ["example.com","www.example.com"], "n": "Firma GmbH", "exp": "2027-12-31", "uid": "LIC-XXXX", "sig": "..." }
  * sig = einfacher Hash über payload + SECRET (Client-seitig prüfbar, Server optional)
  */
-const APP_VERSION = "1.3.0";
-const APP_CHANGELOG = "1.3.0: Phase K–O · Stripe-Vorlage · Admin · Leistungsverzeichnis · Nachkalkulation · DATEV · Self-Test";
+const APP_VERSION = "1.4.3";
+const APP_CHANGELOG = "1.4.3: ReinigungsKalk · Logo · Copyright · Firmendaten";
 const LICENSE_SECRET = "GR-PRO-2026-X9K4-SECURE"; // In Produktion serverseitig ersetzen
 const LICENSE_STORAGE = "gr_license_v1";
 const DEVICE_STORAGE = "gr_device_id";
@@ -1358,7 +1369,7 @@ function runSelfTests(){
   return results;
 }
 function showAbout(){
-  alert("Gebäudereinigung Pro-Kalkulator\\nVersion "+APP_VERSION+"\\n\\n"+APP_CHANGELOG);
+  alert("© 2026 Reinigungs-Express-Mitteldeutschland\nReinigungsKalk\\nVersion "+APP_VERSION+"\\n\\n"+APP_CHANGELOG);
 }
 function setLicenseApi(){
   const u = prompt("Online-Lizenz API URL (leer = aus)", localStorage.getItem("gr_license_api")||"http://127.0.0.1:8787/activate");
@@ -1398,5 +1409,12 @@ function showLicenseAdmin() {
 }
 
 </script>
+
+<div id="copyFooter" class="no-print" style="text-align:center;padding:10px 12px;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;margin-top:16px">
+  © 2026 Reinigungs-Express-Mitteldeutschland. Software „ReinigungsKalk“ – alle Rechte vorbehalten.
+  · <a href="copyright.html" style="color:#0d6efd">Copyright</a>
+  · <a href="impressum.html" style="color:#0d6efd">Impressum</a>
+</div>
+
 </body>
 </html>

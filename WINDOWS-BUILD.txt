@@ -1,0 +1,3 @@
+Windows-.exe (Phase 4)
+=====================
+Node.js LTS → electron-quelle → npm install → npm run dist:win
