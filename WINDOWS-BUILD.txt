@@ -1,3 +1,21 @@
-Windows-.exe (Phase 4)
-=====================
-Node.js LTS → electron-quelle → npm install → npm run dist:win
+ReinigungsKalk – Windows Desktop (Phase 4)
+==========================================
+
+A) Ohne Installation (schnell)
+   - gebaeudereinigung-kalkulator.html lokal speichern
+   - mit Chrome/Edge öffnen
+   - oder: python Kalkulator-starten.py (lokaler Server)
+
+B) Echte .exe (Electron)
+   1. Node.js LTS von nodejs.org installieren
+   2. Ordner electron-quelle aus dem Software-Gesamt-ZIP
+   3. npm install
+   4. npm run dist:win
+   5. Datei unter dist/ an Mitarbeiter verteilen
+
+C) Büro-PC Einrichtung
+   - Verknüpfung zur Live-URL auf Desktop:
+     https://stielkeandy-cpu.github.io/gebaeudereinigung-kalkulator/gebaeudereinigung-kalkulator.html
+   - Oder favoriten in Browser
+   - Anleitung: anleitung.html
+   - Lizenz einmal pro PC aktivieren (bei lizenziertem Einsatz)

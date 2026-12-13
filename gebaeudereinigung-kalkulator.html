@@ -136,7 +136,7 @@
     <div class="logo-box" id="logoBox"><span id="logoEmoji">🧹</span><img id="logoImg" style="display:none" alt="Logo" /></div>
     <div>
       <h1>ReinigungsKalk</h1>
-      <div class="sub">v<span id="appVersion">1.4.3</span> · Angebot · Lizenz · 2026</div>
+      <div class="sub">v<span id="appVersion">1.5.0</span> · Angebot · Lizenz · 2026</div>
     </div>
   </div>
   <div class="header-actions">
@@ -205,7 +205,7 @@
                   <option value="1.0">Ø Deutschland</option>
                   <option value="1.15">Ballungsraum</option>
                   <option value="1.08">Gehoben</option>
-                  <option value="0.95">Mittel</option>
+                  <option value="0.95" selected>Mittel</option>
                   <option value="0.88">Ländlich / Ost</option>
                 </select>
               </div>
@@ -909,8 +909,8 @@ document.addEventListener("DOMContentLoaded", function() {
  * { "d": ["example.com","www.example.com"], "n": "Firma GmbH", "exp": "2027-12-31", "uid": "LIC-XXXX", "sig": "..." }
  * sig = einfacher Hash über payload + SECRET (Client-seitig prüfbar, Server optional)
  */
-const APP_VERSION = "1.4.3";
-const APP_CHANGELOG = "1.4.3: ReinigungsKalk · Logo · Copyright · Firmendaten";
+const APP_VERSION = "1.5.0";
+const APP_CHANGELOG = "1.5.0: Phase 1–4 · Defaults · Anleitung Pro · Verkaufs- und Desktop-Guides";
 const LICENSE_SECRET = "GR-PRO-2026-X9K4-SECURE"; // In Produktion serverseitig ersetzen
 const LICENSE_STORAGE = "gr_license_v1";
 const DEVICE_STORAGE = "gr_device_id";

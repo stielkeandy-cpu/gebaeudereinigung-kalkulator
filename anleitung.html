@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- © 2026 Reinigungs-Express-Mitteldeutschland. Software „ReinigungsKalk“ – alle Rechte vorbehalten. -->
 <html lang="de">
 <head>
 <meta charset="UTF-8"/>
@@ -7,61 +6,78 @@
 <title>Anleitung – ReinigungsKalk</title>
 <link rel="icon" href="logo.png" type="image/png"/>
 <style>
-body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.6;color:#0f172a}
-h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:1.5rem;color:#0d6efd}
-.step{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:10px 0}
-.step strong{display:block;margin-bottom:4px}
-a{color:#0d6efd}
-.btn{display:inline-block;margin-top:12px;padding:10px 16px;background:#0d6efd;color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
+body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 16px 48px;line-height:1.6;color:#0f172a;background:#f8fafc}
+h1{font-size:1.5rem;margin:12px 0}h2{font-size:1.15rem;margin-top:1.6rem;color:#0d6efd}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card strong{display:block;margin-bottom:6px;font-size:1rem}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#0d6efd;color:#fff;font-weight:700;font-size:.85rem;margin-right:8px}
+a{color:#0d6efd}.btn{display:inline-block;margin:6px 4px 0 0;padding:10px 16px;background:#0d6efd;color:#fff!important;border-radius:8px;text-decoration:none;font-weight:600}
+.btn.g{background:#64748b}table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+th,td{border:1px solid #e2e8f0;padding:8px;text-align:left}th{background:#f1f5f9}
+.muted{color:#64748b;font-size:.88rem}
+img.logo{height:64px}
 </style>
 </head>
 <body>
 <p><a href="index.html">← Start</a></p>
-<p><img src="logo.png" alt="ReinigungsKalk" style="height:56px"/></p>
-<h1>Kurzanleitung (5 Minuten)</h1>
-<p>So erstellen Sie ein Angebot mit dem Pro-Kalkulator von Reinigungs-Express-Mitteldeutschland.</p>
+<img class="logo" src="logo.png" alt="ReinigungsKalk"/>
+<h1>ReinigungsKalk – Anleitung für Mitarbeiter</h1>
+<p class="muted">Reinigungs-Express-Mitteldeutschland · ca. 5–10 Minuten Einweisung</p>
 
-<h2>1. Objekt anlegen</h2>
-<div class="step">
-<strong>Tab „Objekt“</strong>
-Objektname, Objektart (Büro, Praxis, Schule …), Region/PLZ, Reinigungsart und Häufigkeit wählen. Fläche eingeben – oder „Detailliert“ für Raumtypen.
+<h2>Schnellstart</h2>
+<div class="card"><span class="num">1</span><strong>Kalkulator öffnen</strong>
+<a href="gebaeudereinigung-kalkulator.html">Vollversion</a> oder
+<a href="gebaeudereinigung-kalkulator.html?demo=1">Demo</a>
+</div>
+<div class="card"><span class="num">2</span><strong>Vorlage laden (optional)</strong>
+Unter ⚙️ eine Vorlage wählen: Büro, Praxis, Schule oder Bau – spart Zeit.
+</div>
+<div class="card"><span class="num">3</span><strong>Objekt & Fläche</strong>
+Tab <em>Objekt</em>: Name, Art, Region/PLZ, Häufigkeit, m² (oder detaillierte Räume / CSV-Raumbuch).
+</div>
+<div class="card"><span class="num">4</span><strong>Leistungen & Kosten</strong>
+Zusatzleistungen aktivieren. Tab <em>Kosten</em>: Stundensatz, Material, Gewinn prüfen.
+</div>
+<div class="card"><span class="num">5</span><strong>Ergebnis & Angebot</strong>
+Stunden, Personal, Netto/Brutto prüfen → Tab <em>Angebot</em> → PDF / Drucken.
 </div>
 
-<h2>2. Zusatzleistungen</h2>
-<div class="step">
-<strong>Tab „Leistungen“</strong>
-Fenster, Desinfektion, Maschinen usw. bei Bedarf aktivieren und Preise anpassen.
-</div>
+<h2>Tabs im Überblick</h2>
+<table>
+<tr><th>Tab</th><th>Zweck</th></tr>
+<tr><td>Objekt</td><td>Stammdaten, Flächen, Häufigkeit</td></tr>
+<tr><td>Leistungen</td><td>Fenster, Desinfektion, Sonderleistungen</td></tr>
+<tr><td>Kosten</td><td>Stundensatz, Gemeinkosten, Gewinn, Anfahrt</td></tr>
+<tr><td>Ergebnis</td><td>Stunden, Personal, Preise</td></tr>
+<tr><td>Angebot</td><td>Kundentext, PDF, Export</td></tr>
+<tr><td>Material</td><td>Verbrauchsschätzung</td></tr>
+<tr><td>LV</td><td>Freie Positionen (Leistungsverzeichnis)</td></tr>
+<tr><td>Nachkalk.</td><td>Ist-Stunden vs. Angebot</td></tr>
+</table>
 
-<h2>3. Kostenparameter</h2>
-<div class="step">
-<strong>Tab „Kosten“</strong>
-Stundensatz, Material-%, Gemeinkosten, Gewinn, Anfahrt (km) prüfen. Standardwerte sind marktüblich für 2026.
-</div>
-
-<h2>4. Ergebnis prüfen</h2>
-<div class="step">
-<strong>Tab „Ergebnis“ / Live-Panel</strong>
-Stunden, Personal, Netto/Brutto und €/m² erscheinen sofort. Bei Bedarf Parameter nachjustieren.
-</div>
-
-<h2>5. Angebot erzeugen</h2>
-<div class="step">
-<strong>Tab „Angebot“</strong>
-Kunde, Angebotsnummer, Gültigkeit eintragen → Aktualisieren → PDF, Drucken oder E-Mail.
-</div>
-
-<h2>Tipps</h2>
+<h2>Tipps aus der Praxis</h2>
 <ul>
-<li><strong>Demo:</strong> <code>?demo=1</code> – begrenzt, ohne Export</li>
-<li><strong>Vorlagen:</strong> ⚙️ → Vorlage laden (Büro, Praxis, Schule, Bau)</li>
-<li><strong>Raumbuch:</strong> CSV-Import im Flächen-Bereich (<a href="raumbuch-vorlage.csv">Vorlage herunterladen</a>)</li>
-<li><strong>LV / Nachkalkulation:</strong> eigene Tabs für freie Positionen und Ist-Vergleich</li>
-<li><strong>Lizenz:</strong> nach Kauf Schlüssel einmal aktivieren (an Gerät + Domain gebunden)</li>
+<li>Region <strong>Mittel</strong> ist für Salzatal/Umgebung oft passend; Ballungsraum bei Großstädten.</li>
+<li>PLZ-Feld justiert den Zuschlag automatisch mit.</li>
+<li>Objekt speichern, um später zu vergleichen.</li>
+<li>Demo: max. begrenzte Nutzung, kein PDF – für Kunden die Vollversion/Lizenz.</li>
+<li>Backup: ⇩ in der Kopfzeile sichert lokale Daten.</li>
 </ul>
 
+<h2>Checkliste vor Kundenangebot</h2>
+<div class="card">
+□ Fläche und Häufigkeit korrekt<br>
+□ Verschmutzung realistisch<br>
+□ Anfahrt (km) eingetragen<br>
+□ Gewinnspanne geprüft<br>
+□ Angebotstext / Gültigkeit gesetzt<br>
+□ PDF gespeichert und abgelegt
+</div>
+
 <a class="btn" href="gebaeudereinigung-kalkulator.html">Kalkulator öffnen</a>
-<a class="btn" href="gebaeudereinigung-kalkulator.html?demo=1" style="background:#64748b">Demo starten</a>
-<p class="muted">© 2026 Reinigungs-Express-Mitteldeutschland. Software „ReinigungsKalk“ – alle Rechte vorbehalten. · <a href="copyright.html">Copyright</a></p>
+<a class="btn g" href="gebaeudereinigung-kalkulator.html?demo=1">Demo</a>
+<a class="btn g" href="raumbuch-vorlage.csv">Raumbuch-CSV</a>
+
+<p class="muted" style="margin-top:24px">© 2026 Reinigungs-Express-Mitteldeutschland · <a href="copyright.html">Copyright</a> · <a href="impressum.html">Impressum</a></p>
 </body>
 </html>

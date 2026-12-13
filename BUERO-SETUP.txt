@@ -1,0 +1,8 @@
+ReinigungsKalk – Einrichtung Büro-PC
+====================================
+1. Browser Chrome oder Edge
+2. Favorit setzen auf den Kalkulator (Live-Link)
+3. Anleitung einmal gemeinsam durchgehen (anleitung.html)
+4. Vorlage „Büro“ testen, Stundensatz eurer Firma prüfen
+5. Bei Lizenz: Schlüssel aktivieren (nur 1× pro Gerät)
+6. Optional: Desktop-Verknüpfung zur Live-URL

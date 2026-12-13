@@ -1,9 +1,10 @@
-Eigene Domain für GitHub Pages
-==============================
-1. Domain kaufen
-2. Repo → Settings → Pages → Custom domain
-3. DNS CNAME → stielkeandy-cpu.github.io
+Eigene Domain (Phase 2)
+=======================
+1. Domain kaufen (z.B. reinigungskalk.de)
+2. GitHub Repo → Settings → Pages → Custom domain
+3. DNS: CNAME → stielkeandy-cpu.github.io
 4. HTTPS erzwingen
-5. Lizenz-Keys mit neuer Domain
+5. Neue Domain in Lizenz-Keys eintragen
 
-Aktuell: https://stielkeandy-cpu.github.io/gebaeudereinigung-kalkulator/
+Aktuell:
+https://stielkeandy-cpu.github.io/gebaeudereinigung-kalkulator/
