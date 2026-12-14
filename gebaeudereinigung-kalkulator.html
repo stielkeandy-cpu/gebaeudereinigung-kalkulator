@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ReinigungsKalk 2026</title>
+  <title>ReinigungsKalk – Angebotskalkulation</title>
+<link rel="apple-touch-icon" href="logo.png"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
 <link rel="icon" href="logo.png" type="image/png"/>
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0d6efd" />
@@ -128,6 +130,65 @@
 .header-brand .titles strong{font-size:1.05rem;line-height:1.2}
 .header-brand .titles span{font-size:.75rem;opacity:.85;font-weight:500}
 
+
+/* ===== ReinigungsKalk UI 1.5.1 ===== */
+:root{
+  --p:#1d6fe9;
+  --p2:#12b5b0;
+  --p-dark:#0b3d91;
+  --bg:#f0f4f8;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --shadow:0 4px 24px rgba(15,23,42,.08);
+  --radius:14px;
+}
+body{background:var(--bg)!important;color:var(--text);}
+.app-header, header.header, .header{
+  background:linear-gradient(135deg,#0b3d91 0%,#1d6fe9 55%,#12b5b0 100%)!important;
+  color:#fff!important;
+  box-shadow:0 4px 20px rgba(29,111,233,.25);
+  border:none!important;
+}
+.header h1, .header .subtitle, .header span{color:#fff!important;}
+.logo img, .header .logo img{height:40px;width:40px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.12);padding:2px;}
+.card, .panel, .settings-panel{
+  border-radius:var(--radius)!important;
+  box-shadow:var(--shadow)!important;
+  border:1px solid var(--border)!important;
+}
+.tab, .tabs button{
+  border-radius:10px 10px 0 0!important;
+  font-weight:600;
+}
+.tab.active, .tabs button.active{
+  background:var(--p)!important;
+  color:#fff!important;
+}
+.btn-primary, button.btn-p, .btn.primary{
+  background:linear-gradient(135deg,#1d6fe9,#12b5b0)!important;
+  border:none!important;
+  border-radius:10px!important;
+  box-shadow:0 2px 10px rgba(29,111,233,.3);
+}
+.btn-primary:hover{filter:brightness(1.05);}
+input, select, textarea{
+  border-radius:10px!important;
+  border:1px solid var(--border)!important;
+}
+input:focus, select:focus, textarea:focus{
+  outline:2px solid rgba(29,111,233,.35);
+  border-color:var(--p)!important;
+}
+.result-panel, .live-panel, .summary-card{
+  border-radius:var(--radius)!important;
+  border:1px solid rgba(29,111,233,.15)!important;
+  background:linear-gradient(180deg,#fff 0%,#f8fbff 100%)!important;
+}
+#copyFooter{background:#fff;border-radius:0 0 12px 12px;}
+.badge{border-radius:999px!important;}
+
 </style>
 </head>
 <body>
@@ -136,7 +197,7 @@
     <div class="logo-box" id="logoBox"><span id="logoEmoji">🧹</span><img id="logoImg" style="display:none" alt="Logo" /></div>
     <div>
       <h1>ReinigungsKalk</h1>
-      <div class="sub">v<span id="appVersion">1.5.0</span> · Angebot · Lizenz · 2026</div>
+      <div class="sub">v<span id="appVersion">1.6.1</span> · Angebot · Lizenz · 2026</div>
     </div>
   </div>
   <div class="header-actions">
@@ -909,8 +970,8 @@ document.addEventListener("DOMContentLoaded", function() {
  * { "d": ["example.com","www.example.com"], "n": "Firma GmbH", "exp": "2027-12-31", "uid": "LIC-XXXX", "sig": "..." }
  * sig = einfacher Hash über payload + SECRET (Client-seitig prüfbar, Server optional)
  */
-const APP_VERSION = "1.5.0";
-const APP_CHANGELOG = "1.5.0: Phase 1–4 · Defaults · Anleitung Pro · Verkaufs- und Desktop-Guides";
+const APP_VERSION = "1.6.1";
+const APP_CHANGELOG = "1.6.1: Verkaufsfähig · feste Preise 149/299/599 · Bestellseiten";
 const LICENSE_SECRET = "GR-PRO-2026-X9K4-SECURE"; // In Produktion serverseitig ersetzen
 const LICENSE_STORAGE = "gr_license_v1";
 const DEVICE_STORAGE = "gr_device_id";

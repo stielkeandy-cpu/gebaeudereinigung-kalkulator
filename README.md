@@ -1,16 +1,12 @@
-# ReinigungsKalk v1.5.0
+# ReinigungsKalk v1.6.1 – verkaufsfähig
 
-© 2026 Reinigungs-Express-Mitteldeutschland  
-Naundorfer Weg 4, 06198 Salzatal · Tel. 0174 2988851
+## Preise (final)
+| Tarif | Preis/Jahr | Domains | Geräte |
+|-------|------------|---------|--------|
+| Starter | 149 € | 1 | 1 |
+| Business | 299 € | 3 | 3 |
+| Agentur | 599 € | 10 | 10 |
 
-## Live
-https://stielkeandy-cpu.github.io/gebaeudereinigung-kalkulator/
+Ohne USt (§ 19 UStG). Bestellung: preise.html / checkout.html / E-Mail.
 
-## Phase 1–4 in diesem Paket
-- Anleitung für Mitarbeiter (`anleitung.html`)
-- Verkaufsleitfaden (`VERKAUF.txt`)
-- Büro-Setup & Windows (`BUERO-SETUP.txt`, `WINDOWS-BUILD.txt`)
-- Domain (`DOMAIN-SETUP.txt`)
-- Kalkulator Defaults (Region Mittel u.a.)
-
-Upload: alle Dateien ins GitHub-Repo überschreiben.
+Live: https://stielkeandy-cpu.github.io/gebaeudereinigung-kalkulator/

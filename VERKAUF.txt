@@ -1,23 +1,23 @@
-ReinigungsKalk – Verkaufsleitfaden (Phase 3)
-============================================
+ReinigungsKalk – Verkauf (verbindliche Preise)
+==============================================
 
-Tarife (Jahr)
-- Starter  149 €  · 1 Domain · 1 Gerät
-- Business 299 €  · 3 Domains · 3 Geräte
-- Agentur  599 €  · flexibel · 10 Geräte
+PREISE (brutto = netto, Kleinunternehmer § 19 UStG)
+  Starter   149 EUR / Jahr   · 1 Domain · 1 Gerät
+  Business  299 EUR / Jahr   · 3 Domains · 3 Geräte   (empfohlen)
+  Agentur   599 EUR / Jahr   · 10 Domains · 10 Geräte
 
-Ablauf ohne Stripe
-1. Kunde mailt an info@reinigungs-express-mitteldeutschland.de
-2. Rechnung stellen (Kleinunternehmer § 19 – keine USt ausweisen)
-3. Nach Zahlung: lizenz-generator.html öffnen
-   Domains z.B.: stielkeandy-cpu.github.io  (oder Kundendomain)
-   Max. Geräte laut Tarif
-4. Schlüssel + Link zur App per E-Mail senden
+ABLAUF
+  1. Bestellung per E-Mail oder Seite preise.html
+  2. Rechnung stellen (ohne USt-Ausweis)
+  3. Zahlungseingang prüfen
+  4. lizenz-generator.html → Key erzeugen
+     Domains z.B. kundendomain.de + optional localhost
+     maxDevices laut Tarif
+  5. Key + Link + Kurzanleitung an Kunden senden
 
-Test-Key Domain für die Live-Site:
-  stielkeandy-cpu.github.io
-  + localhost für Tests am PC
+DEMO
+  https://stielkeandy-cpu.github.io/gebaeudereinigung-kalkulator/gebaeudereinigung-kalkulator.html?demo=1
 
-Online-Lizenz-Server (optional):
-  siehe LICENSE-SERVER.txt – nur nötig, wenn Keys global
-  auf 1 Gerät erzwungen werden sollen.
+KONTAKT
+  info@reinigungs-express-mitteldeutschland.de
+  Tel. 0174 2988851

@@ -1,0 +1,10 @@
+ReinigungsKalk Changelog
+========================
+1.6.0  Maximal-Update UI, Icons, Landing, Docs, Pakete
+1.5.1  UI-Feinschliff, Logo-Icons
+1.5.0  Phase 1-4 Anleitung, Verkauf, Büro
+1.4.3  Copyright
+1.4.2  Logo
+1.4.1  Name ReinigungsKalk
+1.4.0  Phase 1-4 Basis
+1.3.x  GitHub Pages, Firmendaten
