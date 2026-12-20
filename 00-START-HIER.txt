@@ -1,0 +1,10 @@
+ReinigungsKalk Setup.exe – korrigiert für Inno Setup 7
+======================================================
+
+Fehler "Undeclared identifier: MyAppName" ist behoben
+(keine #define / {#MyAppName} mehr).
+
+1. SETUP-EXE-BAUEN.bat starten
+   ODER in Inno Setup: ReinigungsKalk.iss öffnen → Compile
+
+2. Ergebnis: dist\ReinigungsKalk-Setup-1.9.0.exe
